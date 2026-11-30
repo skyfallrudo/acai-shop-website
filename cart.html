@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link rel="icon" href="./logo.ico?v=2" type="image/x-icon">
 <title>Shopping Cart | Acai Shop</title>
 
@@ -20,515 +20,750 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-/* --- Light Mode (Default) --- */
+/* --- Calm Sun-Washed Summer Theme (Light Default) --- */
 :root {
-    --bg-color: #f8fafc;
-    --text-color: #0f172a;
-    --card-bg: #ffffff;
-    --border-color: rgba(0, 0, 0, 0.08);
-    --primary-blue: #2563eb;
-    --accent-text: #2563eb;
-    --subtext-color: #64748b;
-    --qty-bg: #f1f5f9;
+    --bg-cream: #fff8ee;
+    --bg-sand: #f7ead8;
+    --surface: #ffffff;
+    --ink: #220d20;
+    --muted: #6e546b;
+
+    /* Calm Static Summer Background Glows */
+    --bg-top: #fffaf3;
+    --bg-bottom: #fdecd7;
+    --glow-sun: rgba(255, 190, 78, 0.30);
+    --glow-guava: rgba(255, 138, 168, 0.20);
+    --glow-mint: rgba(82, 202, 186, 0.15);
+
+    /* Tropical Açaí Palette */
+    --acai: #4e154c;
+    --berry: #e1416f;
+    --mango: #ffb703;
+    --mint: #2a9d8f;
+    --peach: #ffebd2;
+
+    --border-ink: #220d20;
+    --shadow-ink: #220d20;
+    --soft-line: rgba(34, 13, 32, 0.14);
+    --danger-bg: #fee2e2;
+    --danger-ink: #991b1b;
 }
 
-/* --- Dark Mode --- */
+/* --- Calm Summer Night Theme (Dark Mode) --- */
 [data-theme="dark"] {
-    --bg-color: #05080f;
-    --text-color: #ffffff;
-    --card-bg: rgba(15, 23, 42, 0.85);
-    --border-color: rgba(255, 255, 255, 0.08);
-    --primary-blue: #2563eb;
-    --accent-text: #60A5FA;
-    --subtext-color: #94A3B8;
-    --qty-bg: rgba(30, 41, 59, 0.7);
+    --bg-cream: #140915;
+    --bg-sand: #1f1021;
+    --surface: #261428;
+    --ink: #fff6ea;
+    --muted: #c2a7bf;
+
+    --bg-top: #150916;
+    --bg-bottom: #210e23;
+    --glow-sun: rgba(255, 184, 54, 0.13);
+    --glow-guava: rgba(235, 86, 135, 0.15);
+    --glow-mint: rgba(82, 199, 184, 0.09);
+
+    --acai: #7a2475;
+    --berry: #ff5d8f;
+    --mango: #ffc436;
+    --mint: #52c7b8;
+    --peach: #331934;
+
+    --border-ink: #5d3760;
+    --shadow-ink: #070208;
+    --soft-line: rgba(255, 246, 234, 0.14);
+    --danger-bg: #3b121b;
+    --danger-ink: #fda4af;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: "Poppins", sans-serif;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
 }
 
 body {
-    background-color: var(--bg-color);
-    min-height: 100vh;
-    color: var(--text-color);
-    padding: 30px 20px;
+    min-height: 100dvh;
+    color: var(--ink);
+    padding: 18px 16px 52px;
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    background-color: var(--bg-cream);
+    background-image:
+        radial-gradient(circle at 12% 14%, var(--glow-sun) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, var(--glow-guava) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, var(--glow-mint) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Top Right Controls Container */
-.top-controls {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+/* Subtle organic paper grain overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.icon-btn {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.icon-btn:hover {
-    background: var(--primary-blue);
-    color: white;
-    border-color: var(--primary-blue);
-}
-
-.language-select {
-    padding: 8px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-color);
-    outline: none;
-    cursor: pointer;
-    font-family: Poppins, sans-serif;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    font-size: 13px;
-}
-
-.language-select option {
-    background: #111827;
-    color: white;
+h1, h2, h3, .price, .qty-val, #total {
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
 }
 
 .container {
-    max-width: 650px;
+    max-width: 720px;
     width: 100%;
     margin: 0 auto;
     position: relative;
     z-index: 2;
 }
 
+/* --- Floating Island Top Bar --- */
+.header-bar {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 26px;
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 20px;
+    box-shadow: 0 5px 0 var(--shadow-ink);
+}
+
 .back {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 22px;
-    color: var(--accent-text);
+    padding: 8px 14px;
+    border-radius: 13px;
+    background: var(--bg-sand);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.25s ease;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
 .back:hover {
-    opacity: 0.8;
-    transform: translateX(-3px);
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 28px;
-    font-size: 30px;
+.back:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 13px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
+}
+
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+.language-select {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 13px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    background: var(--bg-cream);
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+    font-size: 12.5px;
     font-weight: 700;
 }
 
+.language-select option {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+/* --- Page Title Row --- */
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 0 4px;
+}
+
+h1 {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: clamp(24px, 3.8vw, 33px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.title-badge-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: var(--acai);
+    color: var(--mango);
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.bag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+}
+
+/* --- Boutique Cart Item Card --- */
 .item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--card-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    padding: 20px;
-    border-radius: 20px;
+    background: var(--surface);
+    padding: 18px 20px;
+    border-radius: 22px;
     margin-bottom: 16px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    gap: 15px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 5px 5px 0 var(--shadow-ink);
+    gap: 16px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--acai);
+}
+
+.item-details {
+    flex: 1;
+    min-width: 0;
 }
 
 .item-details h3 {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.item-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .item-details .price {
-    color: var(--accent-text);
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 4px;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 9px;
+    background: var(--mango);
+    color: #220d20;
+    border: 1.5px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    font-size: 14px;
+    font-weight: 800;
 }
 
 .item-details .stock-info {
-    color: var(--subtext-color);
-    font-size: 12.5px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    background: var(--bg-sand);
+    border: 1.5px solid var(--border-ink);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
 }
 
+.item-details .stock-info i {
+    color: var(--mint);
+    font-size: 11px;
+}
+
+/* --- 3D Quantity Stepper & Remove Controls --- */
 .qty {
     display: flex;
     align-items: center;
     gap: 12px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    flex-shrink: 0;
 }
 
 .qty-controls {
     display: flex;
     align-items: center;
-    background: var(--qty-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 3px;
+    background: var(--bg-sand);
+    border: 2px solid var(--border-ink);
+    border-radius: 14px;
+    padding: 4px;
+    box-shadow: 0 3px 0 var(--shadow-ink);
 }
 
 .qty-controls .btn-qty {
-    width: 32px;
-    height: 32px;
-    border: none;
-    border-radius: 9px;
-    background: #2563EB;
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--border-ink);
+    border-radius: 10px;
+    background: var(--acai);
+    color: #ffffff;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: transform 0.1s ease, background 0.15s ease;
     display: flex;
     align-items: center;
     justify-content: center;
+    line-height: 1;
 }
 
 .qty-controls .btn-qty:hover:not(:disabled) {
-    background: #1D4ED8;
+    background: var(--berry);
+}
+
+.qty-controls .btn-qty:active:not(:disabled) {
+    transform: scale(0.92);
 }
 
 .qty-controls .btn-qty:disabled {
-    background: #475569;
+    background: var(--muted);
+    opacity: 0.45;
     cursor: not-allowed;
-    opacity: 0.6;
 }
 
 .qty-val {
-    padding: 0 12px;
-    font-size: 15px;
-    font-weight: 600;
-    min-width: 30px;
+    padding: 0 13px;
+    font-size: 16px;
+    font-weight: 800;
+    min-width: 36px;
     text-align: center;
+    color: var(--ink);
 }
 
 .remove {
-    background: rgba(220, 38, 38, 0.15) !important;
-    color: #FCA5A5 !important;
-    border: 1px solid rgba(220, 38, 38, 0.3) !important;
-    padding: 8px 14px !important;
-    border-radius: 12px !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
+    background: var(--danger-bg);
+    color: var(--danger-ink);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    padding: 9px 13px;
+    border-radius: 13px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, color 0.15s ease;
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
 
 .remove:hover {
-    background: rgba(220, 38, 38, 0.8) !important;
-    color: white !important;
+    background: var(--berry);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
+}
+
+.remove:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+/* --- Café Receipt Summary Box --- */
+.summary-card {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 2.5px solid var(--border-ink);
+    border-radius: 26px;
+    padding: 22px 24px;
+    box-shadow: 6px 6px 0 var(--shadow-ink);
 }
 
 .total-box {
-    margin-top: 24px;
-    background: var(--card-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    padding: 22px 25px;
-    border-radius: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 15px 18px;
+    border-radius: 17px;
+    background: var(--peach);
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
     font-size: 18px;
-    font-weight: 700;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    font-weight: 800;
+    color: var(--ink);
 }
 
 .total-box #total {
-    color: var(--accent-text);
-    font-size: 22px;
+    padding: 6px 14px;
+    border-radius: 11px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    font-size: 20px;
+    font-weight: 800;
 }
 
+/* --- Primary 3D Proceed to Checkout Button --- */
 .checkout {
     width: 100%;
-    margin-top: 20px;
-    padding: 16px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #3B82F6, #2563EB);
-    color: white;
-    font-family: "Poppins", sans-serif;
-    font-size: 16px;
-    font-weight: 600;
+    margin-top: 18px;
+    padding: 10px 12px 10px 22px;
+    border: 2.5px solid var(--border-ink);
+    border-radius: 18px;
+    background: var(--mango);
+    color: #220d20;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
     cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 6px 0 var(--shadow-ink);
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.checkout-text {
+    display: inline-flex;
+    align-items: center;
     gap: 10px;
 }
 
-.checkout:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.35);
-    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+.checkout-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--acai);
+    color: #ffffff;
+    border: 2px solid var(--border-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: transform 0.2s ease;
 }
 
+.checkout:hover {
+    background: #ffca3a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 var(--shadow-ink);
+}
+
+.checkout:hover .checkout-badge {
+    transform: translateX(3px) rotate(-8deg);
+}
+
+.checkout:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+/* --- Friendly Empty Cart Card --- */
 .empty {
     text-align: center;
-    padding: 60px 20px;
-    background: var(--card-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-radius: 24px;
-    border: 1px solid var(--border-color);
+    padding: 52px 24px;
+    background: var(--surface);
+    border-radius: 26px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 6px 6px 0 var(--shadow-ink);
 }
 
-.empty i {
-    font-size: 48px;
-    color: var(--subtext-color);
-    margin-bottom: 16px;
-    display: block;
+.empty-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 4px 4px 0 var(--shadow-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    transform: rotate(-4deg);
 }
 
 .empty h2 {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 18px;
 }
 
-@media (max-width: 580px) {
+.empty-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 22px;
+    border-radius: 14px;
+    background: var(--acai);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 4px 0 var(--shadow-ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.empty-shop-btn:hover {
+    background: var(--berry);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--shadow-ink);
+}
+
+.empty-shop-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 600px) {
     body {
-        padding: 20px 15px;
+        padding: 12px 12px 44px;
+    }
+
+    .header-bar {
+        padding: 8px 10px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+    }
+
+    .back {
+        padding: 7px 11px;
+        font-size: 12.5px;
+        border-radius: 11px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .language-select {
+        height: 36px;
+        padding: 0 9px;
+        font-size: 11.5px;
+        border-radius: 11px;
+    }
+
+    .title-badge-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .bag-pill {
+        display: none;
     }
 
     .item {
         flex-direction: column;
         align-items: flex-start;
-        gap: 15px;
+        padding: 16px;
+        border-radius: 20px;
+        box-shadow: 4px 4px 0 var(--shadow-ink);
+        gap: 14px;
+    }
+
+    .item-details {
+        width: 100%;
+    }
+
+    .item-details h3 {
+        font-size: 16.5px;
     }
 
     .qty {
         width: 100%;
         justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1.5px dashed var(--soft-line);
     }
 
-    h1 {
-        font-size: 24px;
+    .qty-controls .btn-qty {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .qty-val {
+        padding: 0 11px;
+        font-size: 15px;
+    }
+
+    .remove {
+        padding: 8px 12px;
+        font-size: 12.5px;
+    }
+
+    .summary-card {
+        padding: 16px;
+        border-radius: 22px;
+        box-shadow: 4px 4px 0 var(--shadow-ink);
+    }
+
+    .total-box {
+        padding: 13px 14px;
+        font-size: 16px;
+    }
+
+    .total-box #total {
+        font-size: 17px;
+        padding: 5px 11px;
+    }
+
+    .checkout {
+        font-size: 15.5px;
+        padding: 9px 10px 9px 18px;
     }
 }
 
-/* ===== Mobile Responsive Fix ===== */
-@media (max-width:768px){
-  body{
-    padding:16px !important;
-  }
+@media (max-width: 360px) {
+    .qty {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
 
-  .top-controls{
-    top:12px !important;
-    right:12px !important;
-  }
-
-  .language-select{
-    font-size:12px !important;
-    padding:7px 10px !important;
-  }
-
-  .container{
-    max-width:100% !important;
-    margin-top:42px !important;
-  }
-
-  .back{
-    font-size:13px !important;
-    margin-bottom:18px !important;
-  }
-
-  h1{
-    font-size:24px !important;
-    margin-bottom:22px !important;
-  }
-
-  .item{
-    padding:16px !important;
-    border-radius:18px !important;
-    gap:14px !important;
-  }
-
-  .item-details{
-    width:100%;
-  }
-
-  .item-details h3{
-    font-size:16px !important;
-    line-height:1.3;
-    word-break:break-word;
-  }
-
-  .item-details .price{
-    font-size:14px !important;
-  }
-
-  .item-details .stock-info{
-    font-size:12px !important;
-  }
-
-  .qty{
-    width:100%;
-    justify-content:space-between !important;
-    align-items:center !important;
-  }
-
-  .qty-controls{
-    border-radius:10px !important;
-  }
-
-  .qty-controls .btn-qty{
-    width:30px !important;
-    height:30px !important;
-    font-size:15px !important;
-  }
-
-  .qty-val{
-    padding:0 10px !important;
-    font-size:14px !important;
-    min-width:26px !important;
-  }
-
-  .remove{
-    padding:7px 12px !important;
-    font-size:12px !important;
-    border-radius:10px !important;
-  }
-
-  .total-box{
-    margin-top:20px !important;
-    padding:18px !important;
-    border-radius:18px !important;
-    font-size:16px !important;
-  }
-
-  .total-box #total{
-    font-size:20px !important;
-  }
-
-  .checkout{
-    height:50px !important;
-    padding:0 !important;
-    font-size:15px !important;
-    border-radius:12px !important;
-    margin-top:18px !important;
-  }
-
-  .empty{
-    padding:45px 18px !important;
-    border-radius:20px !important;
-  }
-
-  .empty i{
-    font-size:42px !important;
-  }
-
-  .empty h2{
-    font-size:18px !important;
-  }
-}
-
-@media (max-width:360px){
-  .item{
-    padding:14px !important;
-  }
-
-  .item-details h3{
-    font-size:15px !important;
-  }
-
-  .qty{
-    gap:10px !important;
-    flex-wrap:wrap;
-  }
-
-  .remove{
-    width:100%;
-    justify-content:center;
-  }
-
-  .total-box{
-    font-size:15px !important;
-  }
-
-  .total-box #total{
-    font-size:18px !important;
-  }
+    .remove {
+        width: 100%;
+        justify-content: center;
+    }
 }
 </style>
 </head>
 
-<body data-theme="dark">
-
-<div class="top-controls">
-    <!-- Dark / Light Mode Toggle Button -->
-    <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
-        <i class="fa-solid fa-sun" id="theme-icon"></i>
-    </button>
-    <select class="language-select" onchange="changeLanguage(this.value)">
-        <option value="en">English</option>
-        <option value="mm">မြန်မာ</option>
-    </select>
-</div>
+<body data-theme="light">
 
 <div class="container">
 
-<a href="index.html" class="back">
-    <i class="fa-solid fa-arrow-left"></i> <span data-lang="continueShopping">Continue Shopping</span>
-</a>
+    <div class="header-bar">
+        <a href="index.html" class="back">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span data-lang="continueShopping">Continue Shopping</span>
+        </a>
 
-<h1 data-lang="shoppingCartTitle">Shopping Cart</h1>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <i class="fa-solid fa-moon" id="theme-icon"></i>
+            </button>
+            <select class="language-select" onchange="handleLangChange(this.value)">
+                <option value="en">EN</option>
+                <option value="mm">မြန်မာ</option>
+            </select>
+        </div>
+    </div>
 
-<div id="cartItems"></div>
+    <div class="page-head">
+        <h1>
+            <span class="title-badge-icon"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span data-lang="shoppingCartTitle">Shopping Cart</span>
+        </h1>
+        <span class="bag-pill">
+            <i class="fa-solid fa-sun"></i> Ready To Pack
+        </span>
+    </div>
 
-<div class="total-box">
-    <span data-lang="totalText">Total</span>
-    <span id="total">0 MMK</span>
-</div>
+    <div id="cartItems"></div>
 
-<button id="checkoutBtn" class="checkout">
-    <i class="fa-solid fa-credit-card"></i> <span data-lang="proceedCheckout">Proceed to Checkout</span>
-</button>
+    <div class="summary-card">
+        <div class="total-box">
+            <span data-lang="totalText">Total</span>
+            <span id="total">0 MMK</span>
+        </div>
+
+        <button id="checkoutBtn" class="checkout">
+            <span class="checkout-text">
+                <i class="fa-solid fa-credit-card"></i>
+                <span data-lang="proceedCheckout">Proceed to Checkout</span>
+            </span>
+            <span class="checkout-badge">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </button>
+    </div>
 
 </div>
 
@@ -536,7 +771,7 @@ h1 {
 /* --- Dark/Light Mode Toggle Logic --- */
 const themeToggleBtn = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
-const currentTheme = localStorage.getItem("theme") || "dark";
+const currentTheme = localStorage.getItem("theme") || "light";
 
 document.body.setAttribute("data-theme", currentTheme);
 updateThemeIcon(currentTheme);
@@ -544,7 +779,7 @@ updateThemeIcon(currentTheme);
 themeToggleBtn.addEventListener("click", () => {
     let theme = document.body.getAttribute("data-theme");
     let newTheme = theme === "dark" ? "light" : "dark";
-    
+
     document.body.setAttribute("data-theme", newTheme);
     localStorage.setItem("theme", newTheme);
     updateThemeIcon(newTheme);
@@ -558,19 +793,28 @@ function updateThemeIcon(theme) {
     }
 }
 
+function handleLangChange(val) {
+    if (typeof changeLanguage === "function") {
+        changeLanguage(val);
+    } else {
+        localStorage.setItem("language", val);
+    }
+    renderCart();
+}
+
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let products = [];
 
 async function loadProducts(){
     try {
-        products = await fetch("/products").then(r=>r.json());
+        products = await fetch("/products").then(r => r.json());
     } catch (e) {
         console.error("Error loading products:", e);
     }
 }
 
 function getStock(name){
-    const p = products.find(x=>x.name===name);
+    const p = products.find(x => x.name === name);
     return p ? Number(p.stock) : 0;
 }
 
@@ -587,49 +831,58 @@ function renderCart(){
     let total = 0;
 
     const currentLang = localStorage.getItem("language") || "en";
-    const t = translations[currentLang] || translations.en;
+    const t = (typeof translations !== "undefined" && (translations[currentLang] || translations.en)) || {};
 
-    const stockLabel = t.stock || "Stock";
-    const removeLabel = t.remove || "Remove";
-    const emptyText = t.cartEmpty || "Your cart is empty";
+    const stockLabel = t.stock || (currentLang === "mm" ? "လက်ကျန်" : "Stock");
+    const removeLabel = t.remove || (currentLang === "mm" ? "ဖယ်ရှားရန်" : "Remove");
+    const emptyText = t.cartEmpty || (currentLang === "mm" ? "စျေးဝယ်ခြင်းတောင်းထဲတွင် ပစ္စည်းမရှိသေးပါ" : "Your cart is empty");
+    const shopNowText = t.shopNow || (currentLang === "mm" ? "စျေးဝယ်မည်" : "Shop Now");
 
-    if(cart.length===0){
+    if (cart.length === 0) {
         list.innerHTML = `
             <div class="empty">
-                <i class="fa-solid fa-cart-shopping"></i>
+                <div class="empty-icon"><i class="fa-solid fa-bag-shopping"></i></div>
                 <h2>${emptyText}</h2>
+                <a href="shop.html" class="empty-shop-btn">
+                    <i class="fa-solid fa-store"></i>
+                    <span>${shopNowText}</span>
+                </a>
             </div>
         `;
-        totalBox.innerText="0 MMK";
+        totalBox.innerText = "0 MMK";
         return;
     }
 
-    cart.forEach((item,index)=>{
-        total += item.price * item.qty;
+    cart.forEach((item, index) => {
+        total += Number(item.price) * Number(item.qty);
         const stock = getStock(item.name);
 
         list.innerHTML += `
             <div class="item">
                 <div class="item-details">
                     <h3>${item.name}</h3>
-                    <p class="price">${Number(item.price).toLocaleString()} MMK</p>
-                    <small class="stock-info"><i class="fa-solid fa-box-archive"></i> ${stockLabel}: ${stock}</small>
+                    <div class="item-meta">
+                        <span class="price">${Number(item.price).toLocaleString()} MMK</span>
+                        <span class="stock-info"><i class="fa-solid fa-box-archive"></i> ${stockLabel}: ${stock}</span>
+                    </div>
                 </div>
 
                 <div class="qty">
                     <div class="qty-controls">
-                        <button onclick="changeQty(${index},-1)" class="btn-qty">-</button>
+                        <button type="button" onclick="changeQty(${index}, -1)" class="btn-qty">-</button>
                         <span class="qty-val">${item.qty}</span>
                         <button
-                            onclick="changeQty(${index},1)"
+                            type="button"
+                            onclick="changeQty(${index}, 1)"
                             class="btn-qty"
-                            ${item.qty>=stock?"disabled":""}
+                            ${item.qty >= stock ? "disabled" : ""}
                         >
                             +
                         </button>
                     </div>
 
                     <button
+                        type="button"
                         class="remove"
                         onclick="removeItem(${index})"
                     >
@@ -640,21 +893,21 @@ function renderCart(){
         `;
     });
 
-    totalBox.innerText = Number(total).toLocaleString()+" MMK";
+    totalBox.innerText = Number(total).toLocaleString() + " MMK";
 }
 
-function changeQty(index,change){
+function changeQty(index, change){
     const stock = getStock(cart[index].name);
 
-    if(change===1 && cart[index].qty>=stock){
-        alert("Only "+stock+" items left.");
+    if (change === 1 && cart[index].qty >= stock) {
+        alert("Only " + stock + " items left.");
         return;
     }
 
     cart[index].qty += change;
 
-    if(cart[index].qty<=0){
-        cart.splice(index,1);
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
     }
 
     saveCart();
@@ -662,20 +915,25 @@ function changeQty(index,change){
 }
 
 function removeItem(index){
-    cart.splice(index,1);
+    cart.splice(index, 1);
     saveCart();
     renderCart();
 }
 
-document.getElementById("checkoutBtn").addEventListener("click",()=>{
-    if(cart.length===0){
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+    if (cart.length === 0) {
         alert("Your cart is empty.");
         return;
     }
-    window.location="checkout.html";
+    window.location = "checkout.html";
 });
 
-(async()=>{
+(async () => {
+    const savedLang = localStorage.getItem("language") || "en";
+    const langSelect = document.querySelector(".language-select");
+    if (langSelect) langSelect.value = savedLang;
+    if (typeof changeLanguage === "function") changeLanguage(savedLang);
+
     await loadProducts();
     renderCart();
 })();

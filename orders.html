@@ -2,285 +2,735 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="./logo.ico?v=2" type="image/x-icon">
 <title>My Orders | Acai Shop</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
-body{
-background:#05080f;
-color:#fff;
-padding:20px;
-min-height:100vh;
-position:relative;
-overflow-x:hidden;
+/* --- Calm Sun-Washed Summer Theme (Light Default) --- */
+:root {
+    --bg-cream: #fff8ee;
+    --bg-sand: #f7ead8;
+    --surface: #ffffff;
+    --ink: #220d20;
+    --muted: #6e546b;
+
+    /* Calm Static Summer Background Glows */
+    --bg-top: #fffaf3;
+    --bg-bottom: #fdecd7;
+    --glow-sun: rgba(255, 190, 78, 0.30);
+    --glow-guava: rgba(255, 138, 168, 0.20);
+    --glow-mint: rgba(82, 202, 186, 0.15);
+
+    /* Tropical Açaí Palette */
+    --acai: #4e154c;
+    --berry: #e1416f;
+    --mango: #ffb703;
+    --mint: #2a9d8f;
+    --peach: #ffebd2;
+
+    --border-ink: #220d20;
+    --shadow-ink: #220d20;
+    --soft-line: rgba(34, 13, 32, 0.14);
+    --item-bg: #fdf6ec;
 }
-body::after{
-content:"";
-position:fixed;
-inset:0;
-background:url("bg-desktop.jpg") center/cover no-repeat;
-z-index:-2;
+
+/* --- Calm Summer Night Theme (Dark Mode) --- */
+[data-theme="dark"] {
+    --bg-cream: #140915;
+    --bg-sand: #1f1021;
+    --surface: #261428;
+    --ink: #fff6ea;
+    --muted: #c2a7bf;
+
+    --bg-top: #150916;
+    --bg-bottom: #210e23;
+    --glow-sun: rgba(255, 184, 54, 0.13);
+    --glow-guava: rgba(235, 86, 135, 0.15);
+    --glow-mint: rgba(82, 199, 184, 0.09);
+
+    --acai: #7a2475;
+    --berry: #ff5d8f;
+    --mango: #ffc436;
+    --mint: #52c7b8;
+    --peach: #331934;
+
+    --border-ink: #5d3760;
+    --shadow-ink: #070208;
+    --soft-line: rgba(255, 246, 234, 0.14);
+    --item-bg: #1e0f20;
 }
-@media(max-width:768px){
-body::after{
-background-image:url("bg-mobile.jpg");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
+
+html, body {
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
 }
-body::before{
-content:"";
-position:fixed;
-inset:0;
-background:rgba(5,8,15,.65);
-z-index:-1;
+
+body {
+    color: var(--ink);
+    padding: 18px 16px 48px;
+    min-height: 100dvh;
+    position: relative;
+    background-color: var(--bg-cream);
+    background-image:
+        radial-gradient(circle at 12% 14%, var(--glow-sun) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, var(--glow-guava) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, var(--glow-mint) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
 }
-.container{max-width:950px;margin:auto}
-.back{
-display:inline-flex;
-align-items:center;
-gap:8px;
-color:#CBD5E1;
-text-decoration:none;
-margin-bottom:22px;
-font-weight:500;
+
+/* Subtle organic paper grain overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-h1{
-display:flex;
-align-items:center;
-gap:10px;
-margin-bottom:22px;
-font-size:34px;
+
+h1, h2, h3, .order-id, .final-amount {
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
 }
-.card{
-background:rgba(15,23,42,.86);
-backdrop-filter:blur(18px);
-border:1px solid rgba(255,255,255,.08);
-border-radius:26px;
-padding:24px;
-margin-bottom:22px;
-box-shadow:0 12px 35px rgba(0,0,0,.35);
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
 }
-.top{
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-gap:20px;
-flex-wrap:wrap;
+
+/* --- Floating Island Top Bar --- */
+.header-bar {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 26px;
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 20px;
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
-.order-id{
-font-size:30px;
-font-weight:700;
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border-radius: 13px;
+    background: var(--bg-sand);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-weight: 800;
+    font-size: 13.5px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
-.time{
-color:#94A3B8;
-font-size:14px;
-margin-top:6px;
+
+.back:hover {
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
-.badge{
-padding:8px 18px;
-border-radius:999px;
-font-size:14px;
-font-weight:700;
+
+.back:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
-.Pending{background:#64748B}
-.Confirmed{background:#2563EB}
-.Processing{background:#EA580C}
-.Shipped{background:#2563EB}
-.Delivered{background:#16A34A}
-.Cancelled{background:#DC2626}
-.items{
-margin:18px 0;
-padding:16px;
-background:rgba(30,41,59,.45);
-border-radius:16px;
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 13px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
-.item{
-display:flex;
-justify-content:space-between;
-padding:10px 0;
-border-bottom:1px solid rgba(255,255,255,.08);
+
+.icon-btn:hover {
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
-.item:last-child{border:none}
-.info{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-gap:12px;
-margin:18px 0;
+
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
-.info div{
-background:rgba(30,41,59,.35);
-padding:12px 14px;
-border-radius:12px;
-font-size:14px;
+
+/* --- Page Header --- */
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 0 4px;
 }
-.info i{
-width:20px;
-color:#60A5FA;
+
+h1 {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
 }
-.summary{
-margin-top:18px;
-border-top:1px solid rgba(255,255,255,.08);
-padding-top:16px;
-display:flex;
-flex-direction:column;
-gap:10px;
+
+.title-badge-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: var(--acai);
+    color: var(--mango);
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
 }
-.row{
-display:flex;
-justify-content:space-between;
+
+.receipt-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
 }
-.final{
-border-top:1px solid rgba(255,255,255,.08);
-padding-top:12px;
-font-size:20px;
-font-weight:700;
+
+/* --- Café Order Receipt Card --- */
+.card {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 26px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 6px 6px 0 var(--shadow-ink);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.empty{
-text-align:center;
-padding:70px 20px;
-background:rgba(15,23,42,.86);
-border-radius:24px;
+
+.card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--acai);
 }
-.empty p{color:#94A3B8;margin-top:8px}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 2px dashed var(--soft-line);
+}
+
+.order-id {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--acai);
+    letter-spacing: -0.01em;
+}
+
+[data-theme="dark"] .order-id {
+    color: var(--mango);
+}
+
+.time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* --- High-Contrast Status Stamp Badges --- */
+.badge {
+    padding: 7px 15px;
+    border-radius: 12px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+
+.badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid #220d20;
+    flex-shrink: 0;
+}
+
+.Pending { background: #f3e8d8; color: #523b2a; }
+.Pending::before { background: #a88b73; }
+
+.Confirmed { background: #dbeafe; color: #1e3a8a; }
+.Confirmed::before { background: #3b82f6; }
+
+.Processing { background: #ffedd5; color: #9a3412; }
+.Processing::before { background: #f97316; }
+
+.Shipped { background: #f3e8ff; color: #581c87; }
+.Shipped::before { background: #a855f7; }
+
+.Delivered { background: #dcfce7; color: #14532d; }
+.Delivered::before { background: #22c55e; }
+
+.Cancelled { background: #fee2e2; color: #991b1b; }
+.Cancelled::before { background: #ef4444; }
+
+/* --- Receipt Items Box --- */
+.items {
+    margin: 18px 0;
+    padding: 12px 16px;
+    background: var(--item-bg);
+    border-radius: 18px;
+    border: 2px solid var(--border-ink);
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1.5px dashed var(--soft-line);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.item span:last-child {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    color: var(--acai);
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .item span:last-child {
+    color: var(--mango);
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+/* --- Info Grid --- */
+.info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.info div {
+    background: var(--bg-sand);
+    padding: 11px 14px;
+    border-radius: 13px;
+    font-size: 13.5px;
+    color: var(--ink);
+    border: 1.5px solid var(--border-ink);
+    word-break: break-word;
+    line-height: 1.45;
+}
+
+.info b {
+    font-weight: 800;
+}
+
+.info i {
+    width: 20px;
+    color: var(--berry);
+}
+
+/* --- Receipt Summary --- */
+.summary {
+    margin-top: 18px;
+    border-top: 2px dashed var(--soft-line);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.row.final {
+    margin-top: 6px;
+    padding: 13px 16px;
+    border-radius: 15px;
+    background: var(--peach);
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.final-amount {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--acai);
+}
+
+[data-theme="dark"] .final-amount {
+    color: var(--mango);
+}
+
+/* --- Empty / Error State Card --- */
+.empty {
+    text-align: center;
+    padding: 56px 24px;
+    background: var(--surface);
+    border-radius: 28px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 6px 6px 0 var(--shadow-ink);
+}
+
+.empty-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 4px 4px 0 var(--shadow-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    transform: rotate(-4deg);
+}
+
+.empty h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.empty p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.empty-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 15px;
+    background: var(--acai);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 4px 0 var(--shadow-ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.empty-shop-btn:hover {
+    background: var(--berry);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--shadow-ink);
+}
+
+.empty-shop-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 560px) {
+    body {
+        padding: 12px 12px 40px;
+    }
+
+    .header-bar {
+        padding: 8px 10px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+    }
+
+    .back {
+        padding: 7px 12px;
+        font-size: 12.5px;
+        border-radius: 11px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .title-badge-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .receipt-tag {
+        display: none;
+    }
+
+    .card {
+        padding: 18px 15px;
+        border-radius: 20px;
+        box-shadow: 4px 4px 0 var(--shadow-ink);
+    }
+
+    .order-id {
+        font-size: 20px;
+    }
+
+    .badge {
+        padding: 5px 11px;
+        font-size: 12px;
+    }
+
+    .info {
+        grid-template-columns: 1fr;
+    }
+
+    .item {
+        font-size: 13px;
+    }
+
+    .row.final {
+        padding: 11px 13px;
+        font-size: 15.5px;
+    }
+
+    .final-amount {
+        font-size: 17.5px;
+    }
+}
 </style>
 </head>
 
-<body>
+<body data-theme="light">
 
 <div class="container">
 
-<a href="index.html" class="back">
-<i class="fa-solid fa-arrow-left"></i>
-Back to Shop
-</a>
+    <div class="header-bar">
+        <a href="index.html" class="back">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Shop
+        </a>
 
-<h1>📦 My Orders</h1>
+        <button type="button" class="icon-btn" id="theme-toggle" title="Toggle Theme">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
 
-<div id="orders"></div>
+    <div class="page-head">
+        <h1>
+            <span class="title-badge-icon"><i class="fa-solid fa-receipt"></i></span>
+            <span>My Orders</span>
+        </h1>
+        <span class="receipt-tag">
+            <i class="fa-solid fa-sun"></i> Order Receipts
+        </span>
+    </div>
+
+    <div id="orders"></div>
 
 </div>
 
 <script>
+/* --- Theme Sync Across Pages --- */
+const themeToggleBtn = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const savedTheme = localStorage.getItem("theme") || "light";
+
+document.body.setAttribute("data-theme", savedTheme);
+updateThemeIcon(savedTheme);
+
+themeToggleBtn.addEventListener("click", () => {
+    const current = document.body.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.body.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    updateThemeIcon(next);
+});
+
+function updateThemeIcon(theme) {
+    themeIcon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+}
+
+/* --- Fetch & Render Orders --- */
 fetch("/my-orders")
-.then(r=>r.json())
-.then(orders=>{
+.then(r => r.json())
+.then(orders => {
+    const container = document.getElementById("orders");
 
-const container=document.getElementById("orders");
+    if (!orders || !Array.isArray(orders) || orders.length === 0) {
+        container.innerHTML = `
+        <div class="empty">
+            <div class="empty-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <h2>No Orders Yet</h2>
+            <p>Your orders will appear here.</p>
+            <a href="shop.html" class="empty-shop-btn">
+                <i class="fa-solid fa-store"></i>
+                <span>Shop Now</span>
+            </a>
+        </div>`;
+        return;
+    }
 
-if(!orders||orders.length===0){
-container.innerHTML=`
-<div class="empty">
-<h2>No Orders Yet</h2>
-<p>Your orders will appear here.</p>
-</div>`;
-return;
-}
+    container.innerHTML = "";
 
-container.innerHTML="";
+    orders.forEach(order => {
+        let items = [];
+        try {
+            items = typeof order.items === "string"
+                ? JSON.parse(order.items)
+                : order.items;
+        } catch {
+            items = [];
+        }
 
-orders.forEach(order=>{
+        let itemHTML = "";
+        if (Array.isArray(items)) {
+            items.forEach(item => {
+                itemHTML += `
+                <div class="item">
+                    <span>${item.name} × ${item.qty}</span>
+                    <span>${Number((item.price || 0) * (item.qty || 1)).toLocaleString()} MMK</span>
+                </div>`;
+            });
+        }
 
-let items=[];
+        const productTotal = (Number(order.total) || 0) - (Number(order.deli_fee) || 0);
+        const status = order.status || "Pending";
 
-try{
-items=typeof order.items==="string"
-?JSON.parse(order.items)
-:order.items;
-}catch{
-items=[];
-}
+        container.innerHTML += `
+        <div class="card">
+            <div class="top">
+                <div>
+                    <div class="order-id">Order #${order.id}</div>
+                    <div class="time"><i class="fa-regular fa-clock"></i> ${order.created_at || ""}</div>
+                </div>
+                <div class="badge ${status}">
+                    ${status}
+                </div>
+            </div>
 
-let itemHTML="";
+            <div class="items">
+                ${itemHTML}
+            </div>
 
-items.forEach(item=>{
-itemHTML+=`
-<div class="item">
-<span>${item.name} × ${item.qty}</span>
-<span>${Number(item.price*(item.qty||1)).toLocaleString()} MMK</span>
-</div>`;
-});
+            <div class="info">
+                <div><i class="fa-solid fa-user"></i> <b>Customer:</b> ${order.customer || "-"}</div>
+                <div><i class="fa-solid fa-phone"></i> <b>Phone:</b> ${order.phone || "-"}</div>
+                <div><i class="fa-brands fa-telegram"></i> <b>Telegram:</b> ${order.telegram || "-"}</div>
+                <div><i class="fa-solid fa-comment"></i> <b>Alt Social:</b> ${order.alt_social || "-"}</div>
+                <div><i class="fa-solid fa-city"></i> <b>City:</b> ${order.city || "-"}</div>
+                <div><i class="fa-solid fa-map-location-dot"></i> <b>Township:</b> ${order.township || "-"}</div>
+                <div><i class="fa-solid fa-road"></i> <b>Road:</b> ${order.road || "-"}</div>
+                <div><i class="fa-solid fa-building"></i> <b>Building:</b> ${order.building || "-"}</div>
+                <div style="grid-column:1/-1">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <b>Address:</b> ${order.address || "-"}
+                </div>
+                <div><i class="fa-solid fa-wallet"></i> <b>Payment:</b> ${order.payment_method || "-"}</div>
+            </div>
 
-const productTotal=(Number(order.total)||0)-(Number(order.deli_fee)||0);
-
-container.innerHTML+=`
-<div class="card">
-
-<div class="top">
-
-<div>
-<div class="order-id">Order #${order.id}</div>
-<div class="time">${order.created_at||""}</div>
-</div>
-
-<div class="badge ${order.status||"Pending"}">
-${order.status||"Pending"}
-</div>
-
-</div>
-
-<div class="items">
-${itemHTML}
-</div>
-
-<div class="info">
-
-<div><i class="fa-solid fa-user"></i> <b>Customer:</b> ${order.customer||"-"}</div>
-
-<div><i class="fa-solid fa-phone"></i> <b>Phone:</b> ${order.phone||"-"}</div>
-
-<div><i class="fa-brands fa-telegram"></i> <b>Telegram:</b> ${order.telegram||"-"}</div>
-
-<div><i class="fa-solid fa-comment"></i> <b>Alt Social:</b> ${order.alt_social||"-"}</div>
-
-<div><i class="fa-solid fa-city"></i> <b>City:</b> ${order.city||"-"}</div>
-
-<div><i class="fa-solid fa-map-location-dot"></i> <b>Township:</b> ${order.township||"-"}</div>
-
-<div><i class="fa-solid fa-road"></i> <b>Road:</b> ${order.road||"-"}</div>
-
-<div><i class="fa-solid fa-building"></i> <b>Building:</b> ${order.building||"-"}</div>
-
-<div style="grid-column:1/-1">
-<i class="fa-solid fa-location-dot"></i>
-<b>Address:</b> ${order.address||"-"}
-</div>
-
-<div><i class="fa-solid fa-wallet"></i> <b>Payment:</b> ${order.payment_method||"-"}</div>
-
-</div>
-
-<div class="summary">
-
-<div class="row">
-<span>Products</span>
-<span>${productTotal.toLocaleString()} MMK</span>
-</div>
-
-<div class="row">
-<span>Delivery Fee</span>
-<span>${Number(order.deli_fee||0).toLocaleString()} MMK</span>
-</div>
-
-<div class="row final">
-<span>Total</span>
-<span>${Number(order.total||0).toLocaleString()} MMK</span>
-</div>
-
-</div>
-
-</div>`;
-});
-
+            <div class="summary">
+                <div class="row">
+                    <span>Products</span>
+                    <span>${productTotal.toLocaleString()} MMK</span>
+                </div>
+                <div class="row">
+                    <span>Delivery Fee</span>
+                    <span>${Number(order.deli_fee || 0).toLocaleString()} MMK</span>
+                </div>
+                <div class="row final">
+                    <span>Total</span>
+                    <span class="final-amount">${Number(order.total || 0).toLocaleString()} MMK</span>
+                </div>
+            </div>
+        </div>`;
+    });
 })
-.catch(()=>{
-document.getElementById("orders").innerHTML=`
-<div class="empty">
-<h2>Cannot Load Orders</h2>
-<p>Please check your server connection.</p>
-</div>`;
+.catch(() => {
+    document.getElementById("orders").innerHTML = `
+    <div class="empty">
+        <div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h2>Cannot Load Orders</h2>
+        <p>Please check your server connection.</p>
+    </div>`;
 });
 </script>
 

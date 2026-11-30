@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
 <link rel="icon" href="./logo.ico?v=2" type="image/x-icon">
 
@@ -22,394 +22,707 @@ gtag("config","G-F00XQ96WFJ");
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
+/* --- Calm Sun-Washed Summer Theme (Light Default) --- */
+:root {
+    --bg-cream: #fff8ee;
+    --bg-sand: #f7ead8;
+    --surface: #ffffff;
+    --ink: #220d20;
+    --muted: #6e546b;
 
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
-font-family:"Poppins",sans-serif;
-}
+    /* Calm Static Summer Background Glows */
+    --bg-top: #fffaf3;
+    --bg-bottom: #fdecd7;
+    --glow-sun: rgba(255, 190, 78, 0.30);
+    --glow-guava: rgba(255, 138, 168, 0.20);
+    --glow-mint: rgba(82, 202, 186, 0.15);
 
-html,body{
-width:100%;
-min-height:100vh;
-overflow-x:hidden;
-}
+    /* Tropical Açaí Palette */
+    --acai: #4e154c;
+    --berry: #e1416f;
+    --mango: #ffb703;
+    --mint: #2a9d8f;
+    --peach: #ffebd2;
 
-body{
-background:#05080f;
-color:#fff;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:20px;
-position:relative;
-}
-
-body::after{
-content:"";
-position:fixed;
-inset:0;
-background-size:cover;
-background-position:center;
-background-repeat:no-repeat;
-z-index:-2;
+    --border-ink: #220d20;
+    --shadow-ink: #220d20;
+    --soft-line: rgba(34, 13, 32, 0.14);
+    --input-bg: #fffaf2;
 }
 
-@media(min-width:769px){
-body::after{
-background-image:url("bg-desktop.jpg");
-}
+/* --- Calm Summer Night Theme (Dark Mode) --- */
+[data-theme="dark"] {
+    --bg-cream: #140915;
+    --bg-sand: #1f1021;
+    --surface: #261428;
+    --ink: #fff6ea;
+    --muted: #c2a7bf;
+
+    --bg-top: #150916;
+    --bg-bottom: #210e23;
+    --glow-sun: rgba(255, 184, 54, 0.13);
+    --glow-guava: rgba(235, 86, 135, 0.15);
+    --glow-mint: rgba(82, 199, 184, 0.09);
+
+    --acai: #7a2475;
+    --berry: #ff5d8f;
+    --mango: #ffc436;
+    --mint: #52c7b8;
+    --peach: #331934;
+
+    --border-ink: #5d3760;
+    --shadow-ink: #070208;
+    --soft-line: rgba(255, 246, 234, 0.14);
+    --input-bg: #1c0e1e;
 }
 
-@media(max-width:768px){
-body::after{
-background-image:url("bg-mobile.jpg");
-}
-}
-
-body::before{
-content:"";
-position:fixed;
-inset:0;
-background:rgba(5,8,15,.70);
-z-index:-1;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.lang-container{
-position:absolute;
-top:18px;
-right:18px;
-z-index:10;
+html, body {
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
 }
 
-.language-select{
-padding:8px 12px;
-border-radius:10px;
-border:1px solid rgba(255,255,255,.15);
-background:rgba(15,23,42,.85);
-color:white;
-cursor:pointer;
-backdrop-filter:blur(12px);
--webkit-backdrop-filter:blur(12px);
-font-size:13px;
+body {
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 26px 16px 56px;
+    position: relative;
+    background-color: var(--bg-cream);
+    background-image:
+        radial-gradient(circle at 12% 14%, var(--glow-sun) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, var(--glow-guava) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, var(--glow-mint) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
-.language-select option{
-background:#111827;
-color:white;
+/* Subtle organic paper grain overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.card{
-width:100%;
-max-width:580px;
-background:rgba(15,23,42,.88);
-backdrop-filter:blur(18px);
--webkit-backdrop-filter:blur(18px);
-border:1px solid rgba(255,255,255,.08);
-border-radius:28px;
-padding:34px 30px;
-box-shadow:0 25px 60px rgba(0,0,0,.45);
-position:relative;
-z-index:2;
+/* --- Main Checkout Card --- */
+.card {
+    width: 100%;
+    max-width: 660px;
+    background: var(--surface);
+    border: 2.5px solid var(--border-ink);
+    border-radius: 30px;
+    padding: 24px 30px 32px;
+    box-shadow: 8px 8px 0 var(--shadow-ink);
+    position: relative;
+    z-index: 2;
 }
 
-.back{
-display:inline-flex;
-align-items:center;
-gap:8px;
-text-decoration:none;
-color:#93C5FD;
-margin-bottom:20px;
-font-size:14px;
-font-weight:500;
-transition:.25s;
+/* Top Bar inside Card */
+.card-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 2px dashed var(--soft-line);
+    flex-wrap: wrap;
 }
 
-.back:hover{
-color:white;
-transform:translateX(-3px);
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 13px;
+    background: var(--bg-sand);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    text-decoration: none;
+    color: var(--ink);
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
-h1{
-text-align:center;
-font-size:30px;
-font-weight:700;
-margin-bottom:6px;
+.back:hover {
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
 
-.subtitle{
-text-align:center;
-color:#CBD5E1;
-margin-bottom:26px;
-font-size:14px;
+.back:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
 
-.form-group{
-margin-bottom:18px;
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-label{
-display:block;
-margin-bottom:8px;
-font-size:13px;
-color:#CBD5E1;
-font-weight:500;
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
-.input-wrapper{
-position:relative;
+.icon-btn:hover {
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
 
-.input-wrapper i{
-position:absolute;
-left:16px;
-top:50%;
-transform:translateY(-50%);
-color:#94A3B8;
-font-size:15px;
-pointer-events:none;
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
 
-.textarea-wrapper i{
-top:20px;
-transform:none;
+.language-select {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    background: var(--bg-cream);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
 }
 
-input,
-select,
-textarea{
-width:100%;
-padding:14px 16px 14px 45px;
-border-radius:14px;
-border:1px solid rgba(255,255,255,.12);
-background:rgba(30,41,59,.60);
-color:white;
-outline:none;
-font-size:14px;
-transition:.25s;
+.language-select option {
+    background: var(--surface);
+    color: var(--ink);
 }
 
-textarea{
-resize:vertical;
-padding-top:14px;
+/* Header Title */
+.checkout-head {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.checkout-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 13px;
+    border-radius: 10px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    text-align: center;
+    font-size: clamp(26px, 4vw, 33px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Form Section Dividers */
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--acai);
+    margin: 24px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed var(--soft-line);
+}
+
+[data-theme="dark"] .section-label {
+    color: var(--mango);
+}
+
+.section-label:first-of-type {
+    margin-top: 0;
+}
+
+.section-label i {
+    color: var(--berry);
+}
+
+/* 2-Column Grid for Desktop */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper .field-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--berry);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.textarea-wrapper .field-icon {
+    top: 17px;
+    transform: none;
+}
+
+.select-arrow {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink);
+    font-size: 12px;
+    pointer-events: none;
+}
+
+input:not([type="checkbox"]),
+select.field-select,
+textarea {
+    width: 100%;
+    padding: 13px 16px 13px 44px;
+    border-radius: 14px;
+    border: 2px solid var(--border-ink);
+    background: var(--input-bg);
+    color: var(--ink);
+    outline: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
+}
+
+select.field-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+}
+
+select.field-select option {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 88px;
+    line-height: 1.55;
 }
 
 input::placeholder,
-textarea::placeholder{
-color:#64748B;
+textarea::placeholder {
+    color: var(--muted);
+    font-weight: 500;
 }
 
-input:focus,
-select:focus,
-textarea:focus{
-border-color:#3B82F6;
-box-shadow:0 0 0 4px rgba(59,130,246,.15);
-background:rgba(30,41,59,.9);
+input:not([type="checkbox"]):focus,
+select.field-select:focus,
+textarea:focus {
+    background: var(--surface);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 var(--mango);
 }
 
-select{
-appearance:none;
--webkit-appearance:none;
-background-image:url("data:image/svg+xml;utf8,<svg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
-background-repeat:no-repeat;
-background-position:right 14px center;
-cursor:pointer;
+/* Custom Checkbox Row */
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: var(--bg-sand);
+    border: 1.5px solid var(--border-ink);
+    transition: background 0.15s ease;
 }
 
-select option{
-background:#0F172A;
-color:white;
+.checkbox-label:hover {
+    background: var(--peach);
 }
 
-.checkbox-label{
-display:flex;
-align-items:center;
-gap:10px;
-cursor:pointer;
-color:#E2E8F0;
-font-size:13px;
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--acai);
+    cursor: pointer;
 }
 
-.checkbox-label input{
-width:18px;
-height:18px;
-accent-color:#2563EB;
-cursor:pointer;
+/* Alternative Social Box */
+.alt-social-box {
+    display: none;
+    padding: 18px;
+    border-radius: 18px;
+    border: 2px dashed var(--border-ink);
+    background: var(--peach);
+    margin-bottom: 18px;
+    box-shadow: 4px 4px 0 var(--shadow-ink);
 }
 
-.alt-social-box{
-display:none;
-padding:18px;
-border-radius:16px;
-border:1px dashed rgba(255,255,255,.25);
-background:rgba(15,23,42,.5);
-margin-bottom:18px;
+.alt-social-box label {
+    color: var(--acai);
 }
 
-.helper-text{
-font-size:12px;
-color:#94A3B8;
-margin-top:8px;
-line-height:1.5;
-word-break:break-word;
+[data-theme="dark"] .alt-social-box label {
+    color: var(--mango);
 }
 
-.summary-box{
-background:rgba(30,41,59,.6);
-border:1px solid rgba(255,255,255,.12);
-border-radius:14px;
-padding:18px;
-margin-bottom:20px;
+.helper-text {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 9px;
+    line-height: 1.55;
+    font-weight: 600;
+    word-break: break-word;
 }
 
-.summary-row{
-display:flex;
-justify-content:space-between;
-margin-bottom:8px;
-font-size:14px;
-color:#CBD5E1;
+/* Payment Info Notice */
+#paymentInfo {
+    display: none;
+    padding: 15px 18px;
+    border-radius: 16px;
+    border: 2px solid var(--border-ink);
+    background: var(--peach);
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 4px 4px 0 var(--shadow-ink);
 }
 
-.summary-row.total{
-border-top:1px solid rgba(255,255,255,.1);
-padding-top:10px;
-margin-top:10px;
-margin-bottom:0;
-font-size:16px;
-font-weight:600;
-color:#93C5FD;
+#paymentInfo b {
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    color: var(--acai);
+    font-weight: 800;
 }
 
-#paymentInfo{
-display:none;
-padding:16px;
-border-radius:14px;
-border:1px solid rgba(59,130,246,.3);
-background:rgba(30,41,59,.7);
-margin-bottom:20px;
-font-size:13px;
-line-height:1.6;
-color:#CBD5E1;
+[data-theme="dark"] #paymentInfo b {
+    color: var(--mango);
 }
 
-#paymentInfo b{
-color:#93C5FD;
+/* Café Receipt Order Summary Box */
+.summary-box {
+    background: var(--bg-sand);
+    border: 2px solid var(--border-ink);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin: 22px 0;
+    box-shadow: 5px 5px 0 var(--shadow-ink);
 }
 
-button[type="submit"]{
-width:100%;
-padding:16px;
-border:none;
-border-radius:14px;
-background:linear-gradient(135deg,#3B82F6,#2563EB);
-color:white;
-font-size:16px;
-font-weight:600;
-cursor:pointer;
-transition:.25s;
-box-shadow:0 8px 20px rgba(37,99,235,.25);
+.summary-head {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--berry);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-button[type="submit"]:hover{
-transform:translateY(-2px);
-box-shadow:0 12px 25px rgba(37,99,235,.35);
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
 }
 
-@media(max-width:600px){
-
-body{
-padding:14px;
-align-items:flex-start;
+.summary-row span:last-child {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    color: var(--ink);
 }
 
-.card{
-margin-top:52px;
-padding:24px 18px;
-border-radius:22px;
+.summary-row.total {
+    border-top: 2px dashed var(--soft-line);
+    padding-top: 12px;
+    margin-top: 10px;
+    margin-bottom: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
 }
 
-h1{
-font-size:24px;
+.summary-row.total span:last-child {
+    padding: 5px 12px;
+    border-radius: 10px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    font-size: 17px;
 }
 
-input,
-select,
-textarea{
-padding:13px 14px 13px 42px;
-font-size:15px;
+/* Primary 3D Place Order Button */
+.submit-btn {
+    width: 100%;
+    padding: 10px 12px 10px 22px;
+    border: 2.5px solid var(--border-ink);
+    border-radius: 18px;
+    background: var(--mango);
+    color: #220d20;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 0 var(--shadow-ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, opacity 0.15s ease;
 }
 
-button[type="submit"]{
-padding:15px;
+.submit-btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.summary-row{
-font-size:13px;
+.submit-btn-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--acai);
+    color: #ffffff;
+    border: 2px solid var(--border-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: transform 0.2s ease;
 }
 
-.summary-row.total{
-font-size:15px;
+.submit-btn:hover:not(:disabled) {
+    background: #ffca3a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 var(--shadow-ink);
 }
 
-.language-select{
-font-size:12px;
-padding:7px 10px;
+.submit-btn:hover:not(:disabled) .submit-btn-badge {
+    transform: translateX(3px) rotate(-8deg);
 }
 
+.submit-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
 
+.submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 600px) {
+    body {
+        padding: 14px 12px 44px;
+    }
+
+    .card {
+        padding: 18px 16px 24px;
+        border-radius: 24px;
+        box-shadow: 5px 5px 0 var(--shadow-ink);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .back {
+        padding: 7px 11px;
+        font-size: 12.5px;
+        border-radius: 11px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .language-select {
+        height: 36px;
+        padding: 0 9px;
+        font-size: 11.5px;
+        border-radius: 11px;
+    }
+
+    input:not([type="checkbox"]),
+    select.field-select,
+    textarea {
+        padding: 12px 14px 12px 40px;
+        font-size: 15px;
+    }
+
+    select.field-select {
+        padding-right: 34px;
+    }
+
+    .summary-box {
+        padding: 15px;
+        box-shadow: 4px 4px 0 var(--shadow-ink);
+    }
+
+    .summary-row {
+        font-size: 13px;
+    }
+
+    .summary-row.total {
+        font-size: 15px;
+    }
+
+    .summary-row.total span:last-child {
+        font-size: 15px;
+    }
+
+    .submit-btn {
+        font-size: 15.5px;
+        padding: 9px 10px 9px 18px;
+    }
+}
 </style>
 </head>
-<body>
-
-<!-- Language Switcher -->
-<div class="lang-container">
-    <select class="language-select" onchange="changeLanguage(this.value)">
-        <option value="en">English</option>
-        <option value="mm">မြန်မာ</option>
-    </select>
-</div>
+<body data-theme="light">
 
 <div class="card">
 
-    <a href="cart.html" class="back">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span data-lang="backToCart">Back to Cart</span>
-    </a>
+    <div class="card-top-bar">
+        <a href="cart.html" class="back">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span data-lang="backToCart">Back to Cart</span>
+        </a>
 
-    <h1 data-lang="checkoutTitle">Checkout</h1>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <i class="fa-solid fa-moon" id="theme-icon"></i>
+            </button>
+            <select class="language-select" onchange="handleLangChange(this.value)">
+                <option value="en">EN</option>
+                <option value="mm">မြန်မာ</option>
+            </select>
+        </div>
+    </div>
 
-    <p class="subtitle" data-lang="checkoutSubtitle">
-        Enter your delivery information.
-    </p>
+    <div class="checkout-head">
+        <span class="checkout-kicker">
+            <i class="fa-solid fa-sun"></i> Express Order Slip
+        </span>
+        <h1 data-lang="checkoutTitle">Checkout</h1>
+        <p class="subtitle" data-lang="checkoutSubtitle">
+            Enter your delivery information.
+        </p>
+    </div>
 
     <form id="checkoutForm">
 
-        <div class="form-group">
-            <label for="name" data-lang="fullName">Full Name *</label>
-            <div class="input-wrapper">
-                <i class="fa-solid fa-user"></i>
-                <input id="name" required
-                    placeholder="Enter your full name"
-                    data-lang-placeholder="fullNamePlaceholder">
-            </div>
+        <div class="section-label">
+            <i class="fa-solid fa-address-card"></i>
+            <span>Contact Details</span>
         </div>
 
-        <div class="form-group">
-            <label for="phone" data-lang="phoneNumber">Phone Number *</label>
-            <div class="input-wrapper">
-                <i class="fa-solid fa-phone"></i>
-                <input id="phone"
-                    required
-                    pattern="^09[0-9]{7,9}$"
-                    placeholder="09xxxxxxxxx">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name" data-lang="fullName">Full Name *</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user field-icon"></i>
+                    <input id="name" required
+                        placeholder="Enter your full name"
+                        data-lang-placeholder="fullNamePlaceholder">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone" data-lang="phoneNumber">Phone Number *</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-phone field-icon"></i>
+                    <input id="phone"
+                        required
+                        pattern="^09[0-9]{7,9}$"
+                        placeholder="09xxxxxxxxx">
+                </div>
             </div>
         </div>
 
@@ -418,9 +731,8 @@ padding:7px 10px;
             <label for="telegram" data-lang="telegramAcc">
                 Telegram Account / Username *
             </label>
-
             <div class="input-wrapper">
-                <i class="fa-brands fa-telegram"></i>
+                <i class="fa-brands fa-telegram field-icon"></i>
                 <input id="telegram"
                     placeholder="@username or Phone Number"
                     data-lang-placeholder="telegramPlaceholder">
@@ -433,244 +745,161 @@ padding:7px 10px;
                 <input type="checkbox"
                     id="noTelegram"
                     onchange="toggleTelegramInput()">
-
-                <i data-lang="noTelegram">
+                <span data-lang="noTelegram">
                     I don't have Telegram
-                </i>
+                </span>
             </label>
         </div>
 
         <!-- Alternative Social -->
         <div class="alt-social-box" id="altSocialGroup">
-
             <div class="form-group" style="margin-bottom:0;">
-
-                <label for="altSocial"
-                    style="color:#93C5FD;"
-                    data-lang="altSocialLabel">
-
+                <label for="altSocial" data-lang="altSocialLabel">
                     Where else can we reach you? *
-
                 </label>
-
                 <div class="input-wrapper">
-
-                    <i class="fa-solid fa-share-nodes"></i>
-
+                    <i class="fa-solid fa-share-nodes field-icon"></i>
                     <input id="altSocial"
                         placeholder="Viber, Instagram, Discord..."
                         data-lang-placeholder="altSocialPlaceholder">
-
                 </div>
-
                 <div class="helper-text" data-lang="altSocialHelper">
-
                     Example:
-                    Viber - Phone Number
-                    Instagram - @username
+                    Viber - Phone Number •
+                    Instagram - @username •
                     Discord - @username
-
                 </div>
-
             </div>
-
         </div>
 
-        <!-- City -->
-
-        <div class="form-group">
-
-            <label for="city" data-lang="city">City *</label>
-
-            <div class="input-wrapper">
-
-                <i class="fa-solid fa-city"></i>
-
-                <select id="city"
-                    required
-                    onchange="updateTownships()">
-
-                    <option value="" data-lang="selectCity">
-                        Select City
-                    </option>
-
-                    <option value="yangon">Yangon / ရန်ကုန်</option>
-                    <option value="mandalay">Mandalay / မန္တလေး</option>
-                    <option value="naypyidaw">Naypyidaw / နေပြည်တော်</option>
-                    <option value="bago">Bago / ပဲခူး</option>
-                    <option value="pathein">Pathein / ပုသိမ်</option>
-                    <option value="mawlamyine">Mawlamyine / မော်လမြိုင်</option>
-                    <option value="taunggyi">Taunggyi / တောင်ကြီး</option>
-                    <option value="magway">Magway / မကွေး</option>
-                    <option value="sagaing">Sagaing / စစ်ကိုင်း</option>
-                    <option value="hpa-an">Hpa-An / ဘားအံ</option>
-
-                </select>
-
-            </div>
-
+        <div class="section-label">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Delivery Address</span>
         </div>
 
-        <!-- Township -->
-
-        <div class="form-group">
-
-            <label for="township" data-lang="township">
-                Township *
-            </label>
-
-            <div class="input-wrapper">
-
-                <i class="fa-solid fa-location-dot"></i>
-
-                <select id="township"
-                    required
-                    onchange="calculateTotals()">
-
-                    <option value=""
-                        data-lang="selectTownship">
-
-                        Select Township
-
-                    </option>
-
-                </select>
-
+        <!-- City & Township -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="city" data-lang="city">City *</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-city field-icon"></i>
+                    <select id="city" class="field-select" required onchange="updateTownships()">
+                        <option value="" data-lang="selectCity">Select City</option>
+                        <option value="yangon">Yangon / ရန်ကုန်</option>
+                        <option value="mandalay">Mandalay / မန္တလေး</option>
+                        <option value="naypyidaw">Naypyidaw / နေပြည်တော်</option>
+                        <option value="bago">Bago / ပဲခူး</option>
+                        <option value="pathein">Pathein / ပုသိမ်</option>
+                        <option value="mawlamyine">Mawlamyine / မော်လမြိုင်</option>
+                        <option value="taunggyi">Taunggyi / တောင်ကြီး</option>
+                        <option value="magway">Magway / မကွေး</option>
+                        <option value="sagaing">Sagaing / စစ်ကိုင်း</option>
+                        <option value="hpa-an">Hpa-An / ဘားအံ</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
             </div>
 
+            <div class="form-group">
+                <label for="township" data-lang="township">Township *</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-location-dot field-icon"></i>
+                    <select id="township" class="field-select" required onchange="calculateTotals()">
+                        <option value="" data-lang="selectTownship">Select Township</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
+            </div>
         </div>
 
-        <!-- Road -->
-
-        <div class="form-group">
-
-            <label for="road" data-lang="road">
-                Road / Street *
-            </label>
-
-            <div class="input-wrapper">
-
-                <i class="fa-solid fa-road"></i>
-
-                <input id="road"
-                    required
-                    placeholder="Example: Insein Road"
-                    data-lang-placeholder="roadPlaceholder">
-
+        <!-- Road & Building -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="road" data-lang="road">Road / Street *</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-road field-icon"></i>
+                    <input id="road"
+                        required
+                        placeholder="Example: Insein Road"
+                        data-lang-placeholder="roadPlaceholder">
+                </div>
             </div>
 
-        </div>
-
-        <!-- Building -->
-
-        <div class="form-group">
-
-            <label for="building" data-lang="building">
-                Building / Apartment (Optional)
-            </label>
-
-            <div class="input-wrapper">
-
-                <i class="fa-solid fa-building"></i>
-
-                <input id="building"
-                    placeholder="Apartment, Floor, Room"
-                    data-lang-placeholder="buildingPlaceholder">
-
+            <div class="form-group">
+                <label for="building" data-lang="building">Building / Apartment (Optional)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-building field-icon"></i>
+                    <input id="building"
+                        placeholder="Apartment, Floor, Room"
+                        data-lang-placeholder="buildingPlaceholder">
+                </div>
             </div>
-
         </div>
 
         <!-- House -->
-
         <div class="form-group">
-
-            <label for="address" data-lang="address">
-                House No. / Landmark *
-            </label>
-
+            <label for="address" data-lang="address">House No. / Landmark *</label>
             <div class="input-wrapper textarea-wrapper">
-
-                <i class="fa-solid fa-house"></i>
-
+                <i class="fa-solid fa-house field-icon"></i>
                 <textarea id="address"
                     rows="3"
                     required
                     placeholder="House No., Landmark"
                     data-lang-placeholder="addressPlaceholder"></textarea>
-
             </div>
+        </div>
 
+        <div class="section-label">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Payment &amp; Receipt</span>
         </div>
 
         <!-- Payment -->
-
         <div class="form-group">
-
-            <label for="payment" data-lang="paymentMethod">
-                Payment Method *
-            </label>
-
+            <label for="payment" data-lang="paymentMethod">Payment Method *</label>
             <div class="input-wrapper">
-
-                <i class="fa-solid fa-wallet"></i>
-
-                <select id="payment"
-                    required
-                    onchange="togglePaymentInfo()">
-
-                    <option value="Cash on Delivery">
-                        🚚 Cash on Delivery (COD)
-                    </option>
-
-                    <option value="KBZPay">
-                        💙 KBZPay
-                    </option>
-
-                    <option value="WavePay">
-                        🟡 WavePay
-                    </option>
-
+                <i class="fa-solid fa-wallet field-icon"></i>
+                <select id="payment" class="field-select" required onchange="togglePaymentInfo()">
+                    <option value="Cash on Delivery">🚚 Cash on Delivery (COD)</option>
+                    <option value="KBZPay">💙 KBZPay</option>
+                    <option value="WavePay">🟡 WavePay</option>
                 </select>
-
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
             </div>
-
         </div>
 
         <div id="paymentInfo"></div>
 
         <!-- Order Summary -->
-
         <div class="summary-box">
-
-            <div class="summary-row">
-
-                <span data-lang="subtotal">Subtotal</span>
-
-                <span id="subtotalDisplay">0 MMK</span>
-
+            <div class="summary-head">
+                <i class="fa-solid fa-receipt"></i> Order Summary
             </div>
 
             <div class="summary-row">
+                <span data-lang="subtotal">Subtotal</span>
+                <span id="subtotalDisplay">0 MMK</span>
+            </div>
 
+            <div class="summary-row">
                 <span data-lang="deliFee">Delivery Fee</span>
-
                 <span id="deliDisplay">0 MMK</span>
-
             </div>
 
             <div class="summary-row total">
-
                 <span data-lang="totalAmount">Total Amount</span>
-
                 <span id="totalDisplay">0 MMK</span>
-
             </div>
-
         </div>
 
-        <button type="submit" data-lang="placeOrder">
-            Place Order
+        <button type="submit" id="placeOrderBtn" class="submit-btn">
+            <span class="submit-btn-text">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span data-lang="placeOrder">Place Order</span>
+            </span>
+            <span class="submit-btn-badge">
+                <i class="fa-solid fa-check"></i>
+            </span>
         </button>
 
     </form>
@@ -678,7 +907,40 @@ padding:7px 10px;
 </div>
 
 <script>
-    // ===== Township Data =====
+/* --- Theme Sync Across Pages --- */
+const themeToggleBtn = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const savedTheme = localStorage.getItem("theme") || "light";
+
+document.body.setAttribute("data-theme", savedTheme);
+updateThemeIcon(savedTheme);
+
+themeToggleBtn.addEventListener("click", () => {
+    const current = document.body.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.body.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    updateThemeIcon(next);
+});
+
+function updateThemeIcon(theme) {
+    themeIcon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+}
+
+function handleLangChange(val) {
+    if (typeof changeLanguage === "function") {
+        changeLanguage(val);
+    } else {
+        localStorage.setItem("language", val);
+    }
+    togglePaymentInfo();
+    const townshipSelect = document.getElementById("township");
+    if (townshipSelect && townshipSelect.options.length > 0 && townshipSelect.options[0].value === "") {
+        townshipSelect.options[0].textContent = val === "mm" ? "မြို့နယ်ကို ရွေးပါ" : "Select Township";
+    }
+}
+
+// ===== Township Data =====
 const townshipData = {
     yangon: [
         "Lanmadaw / လမ်းမတော်","Latha / လသာ","Pabedan / ပန်းဘဲတန်း","Kyauktada / ကျောက်တံတား",
@@ -740,103 +1002,104 @@ const townshipData = {
 
 // ===== Delivery Rates =====
 const deliRates = {
+    "Lanmadaw / လမ်းမတော်":3500,
+    "Latha / လသာ":3500,
+    "Pabedan / ပန်းဘဲတန်း":3500,
+    "Kyauktada / ကျောက်တံတား":3500,
+    "Pazundaung / ပုဇွန်တောင်":3500,
+    "Botahtaung / ဗိုလ်တထောင်":3500,
+    "Kyimyindaing / ကြည်မြင်တိုင်":3500,
+    "Ahlone / အလုံ":3500,
+    "Sanchaung / စမ်းချောင်း":3500,
+    "Insein / အင်းစိန်":3500,
+    "Mayangone / မရမ်းကုန်း":3500,
+    "Hlaing / လှိုင်":3500,
+    "Kamayut / ကမာရွတ်":3500,
+    "South Okkalapa / တောင်ဥက္ကလာပ":3500,
+    "Thingangyun / သင်္ဃန်းကျွန်း":3500,
+    "Thingangyun / သင်ဃန်းကျွန်း":3500,
+    "Yankin / ရန်ကင်း":3500,
+    "Dawbon / ဒေါပုံ":3500,
+    "Thaketa / သာကေတ":3500,
+    "Tamwe / တမွေ":3500,
+    "Bahan / ဗဟန်း":3500,
+    "Mingalar Taungnyunt / မင်္ဂလာတောင်ညွန့်":3500,
+    "Dagon / ဒဂုံ":3500,
 
-"Lanmadaw / လမ်းမတော်":3500,
-"Latha / လသာ":3500,
-"Pabedan / ပန်းဘဲတန်း":3500,
-"Kyauktada / ကျောက်တံတား":3500,
-"Pazundaung / ပုဇွန်တောင်":3500,
-"Botahtaung / ဗိုလ်တထောင်":3500,
-"Kyimyindaing / ကြည်မြင်တိုင်":3500,
-"Ahlone / အလုံ":3500,
-"Sanchaung / စမ်းချောင်း":3500,
-"Insein / အင်းစိန်":3500,
-"Mayangone / မရမ်းကုန်း":3500,
-"Hlaing / လှိုင်":3500,
-"Kamayut / ကမာရွတ်":3500,
-"South Okkalapa / တောင်ဥက္ကလာပ":3500,
-"Thingangyun / သင်ဃန်းကျွန်း":3500,
-"Yankin / ရန်ကင်း":3500,
-"Dawbon / ဒေါပုံ":3500,
-"Thaketa / သာကေတ":3500,
-"Tamwe / တမွေ":3500,
-"Bahan / ဗဟန်း":3500,
-"Mingalar Taungnyunt / မင်္ဂလာတောင်ညွန့်":3500,
-"Dagon / ဒဂုံ":3500,
+    "Hlaingthaya / လှိုင်သာယာ":4000,
+    "Shwepyitha / ရွှေပြည်သာ":4000,
+    "Mingaladon / မင်္ဂလာဒုံ":4000,
+    "North Okkalapa / မြောက်ဥက္ကလာပ":4000,
+    "South Dagon / တောင်ဒဂုံ":4000,
+    "North Dagon / မြောက်ဒဂုံ":4000,
+    "East Dagon / အရှေ့ဒဂုံ":4000,
+    "Dagon Seikkan / ဒဂုံဆိပ်ကမ်း":4000,
+    "Dala / ဒလ":4000,
+    "Thanlyin / သန်လျင်":4000,
 
-"Hlaingthaya / လှိုင်သာယာ":4000,
-"Shwepyitha / ရွှေပြည်သာ":4000,
-"Mingaladon / မင်္ဂလာဒုံ":4000,
-"North Okkalapa / မြောက်ဥက္ကလာပ":4000,
-"South Dagon / တောင်ဒဂုံ":4000,
-"North Dagon / မြောက်ဒဂုံ":4000,
-"East Dagon / အရှေ့ဒဂုံ":4000,
-"Dagon Seikkan / ဒဂုံဆိပ်ကမ်း":4000,
-"Dala / ဒလ":4000,
-"Thanlyin / သန်လျင်":4000,
+    "Hmawbi / မှော်ဘီ":4500,
+    "Hlegu / လှည်းကူး":4500,
 
-"Hmawbi / မှော်ဘီ":4500,
-"Hlegu / လှည်းကူး":4500,
+    "Aungmyaythazan / အောင်မြေသာစံ":5000,
+    "Chanayethazan / ချမ်းအေးသာစံ":5000,
+    "Chanmyathazi / ချမ်းမြသာစည်":5000,
+    "Maha Aungmyay / မဟာအောင်မြေ":5000,
+    "Pyigyidagun / ပြည်ကြီးတံခွန်":5000,
+    "Amarapura / အမရပူရ":5000,
+    "Patheingyi / ပုသိမ်ကြီး":5000,
+    "Pyin Oo Lwin / ပြင်ဦးလွင်":5000,
+    "Myittha / မြစ်သား":5000,
+    "Kume / ကုမု":5000,
+    "Kyaukse / ကျောက်ဆည်":5000,
+    "Yamethin / ရမည်းသင်း":5000,
+    "Myingyan / မြင်းခြံ":5000,
+    "Bagan / ပုဂံ":5000,
+    "Nyaung-U / ညောင်ဦး":5000,
+    "Pyawbwe / ပျော်ဘွယ်":5000,
 
-"Aungmyaythazan / အောင်မြေသာစံ":5000,
-"Chanayethazan / ချမ်းအေးသာစံ":5000,
-"Chanmyathazi / ချမ်းမြသာစည်":5000,
-"Maha Aungmyay / မဟာအောင်မြေ":5000,
-"Pyigyidagun / ပြည်ကြီးတံခွန်":5000,
-"Amarapura / အမရပူရ":5000,
-"Patheingyi / ပုသိမ်ကြီး":5000,
-"Pyin Oo Lwin / ပြင်ဦးလွင်":5000,
-"Myittha / မြစ်သား":5000,
-"Kume / ကုမု":5000,
-"Kyaukse / ကျောက်ဆည်":5000,
-"Yamethin / ရမည်းသင်း":5000,
-"Myingyan / မြင်းခြံ":5000,
-"Bagan / ပုဂံ":5000,
-"Nyaung-U / ညောင်ဦး":5000,
-"Pyawbwe / ပျော်ဘွယ်":5000,
+    "Zabuthiri / ဇဗ္ဗူသီရိ":5000,
+    "Ottarathiri / ဥတ္တရသီရိ":5000,
+    "Pobbathiri / ပုဗ္ဗသီရိ":5000,
+    "Dekkhinathiri / ဒက္ခိဏသီရိ":5000,
+    "Pyinmana / ပြည်ကြီးမဏ္ဍိုင် (ပြည်မနား)":5000,
+    "Lewe / လယ်ဝေး":5000,
+    "Tatkon / တပ်ကုန်း":5000,
+    "Zeyathiri / ဇေယျာသီရိ":5000,
 
-"Zabuthiri / ဇဗ္ဗူသီရိ":5000,
-"Ottarathiri / ဥတ္တရသီရိ":5000,
-"Pobbathiri / ပုဗ္ဗသီရိ":5000,
-"Dekkhinathiri / ဒက္ခိဏသီရိ":5000,
-"Pyinmana / ပြည်ကြီးမဏ္ဍိုင် (ပြည်မနား)":5000,
-"Lewe / လယ်ဝေး":5000,
-"Tatkon / တပ်ကုန်း":5000,
-"Zeyathiri / ဇေယျာသီရိ":5000,
+    "Bago / ပဲခူး":5000,
+    "Taungoo / တောင်ငူ":5000,
+    "Pyay / ပြည်":5000,
+    "Phyu / ဖြူး":5000,
+    "Shwedaung / ရွှေတောင်":5000,
+    "Myanaung / မြန်အောင်":5000,
+    "Shwegyin / ရွှေကျင်":5000,
 
-"Bago / ပဲခူး":5000,
-"Taungoo / တောင်ငူ":5000,
-"Pyay / ပြည်":5000,
-"Phyu / ဖြူး":5000,
-"Shwedaung / ရွှေတောင်":5000,
-"Myanaung / မြန်အောင်":5000,
-"Shwegyin / ရွှေကျင်":5000,
+    "Pathein / ပုသိမ်":5000,
+    "Hinthada / ဟင်္သာတ":5000,
+    "Myaungmya / မြောင်းမြ":5000,
+    "Maubin / မအူပင်":5000,
+    "Labutta / လပွတ္တာ":5000,
+    "Kyonpyaw / ကျုံပျော်":5000,
+    "Pantanaw / ပန်းတနော်":5000,
 
-"Pathein / ပုသိမ်":5000,
-"Hinthada / ဟင်္သာတ":5000,
-"Myaungmya / မြောင်းမြ":5000,
-"Maubin / မအူပင်":5000,
-"Labutta / လပွတ္တာ":5000,
-"Kyonpyaw / ကျုံပျော်":5000,
-"Pantanaw / ပန်းတနော်":5000,
+    "Mawlamyine / မော်လမြိုင်":5000,
+    "Thaton / သထုံ":5000,
 
-"Mawlamyine / မော်လမြိုင်":5000,
-"Thaton / သထုံ":5000,
+    "Taunggyi / တောင်ကြီး":5000,
+    "Aungban / အောင်ပန်း":5000,
 
-"Taunggyi / တောင်ကြီး":5000,
-"Aungban / အောင်ပန်း":5000,
+    "Monywa / မုံရွာ":5000,
 
-"Monywa / မုံရွာ":5000,
+    "Magway / မကွေး":5000,
+    "Chauk / ချောက်":5000,
+    "Aunglan / အောင်လံ":5000,
+    "Yenangyaung / ရေနံချောင်း":5000,
+    "Minbu / မင်းဘူး":5000,
+    "Taungdwingyi / တောင်တွင်းကြီး":5000,
 
-"Magway / မကွေး":5000,
-"Chauk / ချောက်":5000,
-"Aunglan / အောင်လံ":5000,
-"Yenangyaung / ရေနံချောင်း":5000,
-"Minbu / မင်းဘူး":5000,
-"Taungdwingyi / တောင်တွင်းကြီး":5000,
-
-"Myawaddy / မြဝတီ":7000
+    "Myawaddy / မြဝတီ":7000
 };
+
 function toggleTelegramInput() {
     const noTelegram = document.getElementById("noTelegram").checked;
     const telegramGroup = document.getElementById("telegramGroup");
@@ -865,9 +1128,9 @@ function updateTownships() {
     const currentLang = localStorage.getItem("language") || "en";
 
     townshipSelect.innerHTML =
-        `<option value="">${currentLang==="mm"?"မြို့နယ်ကို ရွေးပါ":"Select Township"}</option>`;
+        `<option value="">${currentLang === "mm" ? "မြို့နယ်ကို ရွေးပါ" : "Select Township"}</option>`;
 
-    (townshipData[city] || []).forEach(name=>{
+    (townshipData[city] || []).forEach(name => {
         const option = document.createElement("option");
         option.value = name;
         option.textContent = name;
@@ -879,19 +1142,19 @@ function updateTownships() {
 
 function calculateTotals() {
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const subtotal = cart.reduce((s,i)=>s+Number(i.price)*Number(i.qty),0);
+    const subtotal = cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
     const township = document.getElementById("township").value;
     const deliFee = deliRates[township] || 0;
     const total = subtotal + deliFee;
 
     document.getElementById("subtotalDisplay").textContent =
-        subtotal.toLocaleString()+" MMK";
+        subtotal.toLocaleString() + " MMK";
 
     document.getElementById("deliDisplay").textContent =
-        deliFee.toLocaleString()+" MMK";
+        deliFee.toLocaleString() + " MMK";
 
     document.getElementById("totalDisplay").textContent =
-        total.toLocaleString()+" MMK";
+        total.toLocaleString() + " MMK";
 }
 
 function togglePaymentInfo() {
@@ -899,162 +1162,125 @@ function togglePaymentInfo() {
     const info = document.getElementById("paymentInfo");
     const lang = localStorage.getItem("language") || "en";
 
-    if(payment==="KBZPay"){
-        info.style.display="block";
-        info.innerHTML=lang==="mm"
-        ?"<b>KBZPay အချက်အလက်</b><br>ငွေလွှဲရန်: 09xxxxxxxxx (Acai Shop)<br>Screenshot သိမ်းထားပါ။"
-        :"<b>KBZPay Info</b><br>Pay to: 09xxxxxxxxx (Acai Shop)<br>Please save your screenshot.";
-
-    }else if(payment==="WavePay"){
-
-        info.style.display="block";
-
-        info.innerHTML=lang==="mm"
-        ?"<b>WavePay အချက်အလက်</b><br>ငွေလွှဲရန်: 09xxxxxxxxx (Acai Shop)<br>Screenshot သိမ်းထားပါ။"
-        :"<b>WavePay Info</b><br>Pay to: 09xxxxxxxxx (Acai Shop)<br>Please save your screenshot.";
-
-    }else{
-
-        info.style.display="none";
-
+    if (payment === "KBZPay") {
+        info.style.display = "block";
+        info.innerHTML = lang === "mm"
+            ? "<b>KBZPay အချက်အလက်</b><br>ငွေလွှဲရန်: 09xxxxxxxxx (Acai Shop)<br>Screenshot သိမ်းထားပါ။"
+            : "<b>KBZPay Info</b><br>Pay to: 09xxxxxxxxx (Acai Shop)<br>Please save your screenshot.";
+    } else if (payment === "WavePay") {
+        info.style.display = "block";
+        info.innerHTML = lang === "mm"
+            ? "<b>WavePay အချက်အလက်</b><br>ငွေလွှဲရန်: 09xxxxxxxxx (Acai Shop)<br>Screenshot သိမ်းထားပါ။"
+            : "<b>WavePay Info</b><br>Pay to: 09xxxxxxxxx (Acai Shop)<br>Please save your screenshot.";
+    } else {
+        info.style.display = "none";
     }
 }
 
-document.addEventListener("DOMContentLoaded",()=>{
-
+document.addEventListener("DOMContentLoaded", () => {
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-    if(cart.length===0){
-        window.location="cart.html";
+    if (cart.length === 0) {
+        window.location = "cart.html";
         return;
     }
 
-    const picker=document.querySelector(".language-select");
-
-    if(picker){
-        picker.value=localStorage.getItem("language")||"en";
+    const savedLang = localStorage.getItem("language") || "en";
+    const picker = document.querySelector(".language-select");
+    if (picker) {
+        picker.value = savedLang;
+    }
+    if (typeof changeLanguage === "function") {
+        changeLanguage(savedLang);
     }
 
     toggleTelegramInput();
     calculateTotals();
     togglePaymentInfo();
-
 });
 
-document.getElementById("checkoutForm").addEventListener("submit",async function(e){
-
+document.getElementById("checkoutForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    const cart=JSON.parse(localStorage.getItem("cart"))||[];
+    const submitBtn = document.getElementById("placeOrderBtn");
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const subtotal = cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
+    const township = document.getElementById("township").value;
+    const deliFee = deliRates[township] || 0;
+    const noTelegram = document.getElementById("noTelegram").checked;
 
-    const subtotal=cart.reduce((s,i)=>s+Number(i.price)*Number(i.qty),0);
-
-    const township=document.getElementById("township").value;
-
-    const deliFee=deliRates[township]||0;
-
-    const noTelegram=document.getElementById("noTelegram").checked;
-
-    const order={
-
-        name:document.getElementById("name").value.trim(),
-
-        phone:document.getElementById("phone").value.trim(),
-
-        telegram:noTelegram
-            ?"No Telegram"
-            :document.getElementById("telegram").value.trim(),
-
-        altSocial:noTelegram
-            ?document.getElementById("altSocial").value.trim()
-            :"",
-
-        city:document.getElementById("city").value,
-
+    const order = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        telegram: noTelegram
+            ? "No Telegram"
+            : document.getElementById("telegram").value.trim(),
+        altSocial: noTelegram
+            ? document.getElementById("altSocial").value.trim()
+            : "",
+        city: document.getElementById("city").value,
         township,
-
-        road:document.getElementById("road").value.trim(),
-
-        building:document.getElementById("building").value.trim(),
-
-        address:document.getElementById("address").value.trim(),
-
-        payment:document.getElementById("payment").value,
-
+        road: document.getElementById("road").value.trim(),
+        building: document.getElementById("building").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        payment: document.getElementById("payment").value,
         deliFee,
-
-        totalPrice:subtotal+deliFee,
-
+        totalPrice: subtotal + deliFee,
         cart
-
     };
 
-    try{
+    if (submitBtn) submitBtn.disabled = true;
 
-        const res=await fetch("/place-order",{
-
-            method:"POST",
-
-            headers:{
-                "Content-Type":"application/json"
+    try {
+        const res = await fetch("/place-order", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
             },
-
-            credentials:"include",
-
-            body:JSON.stringify(order)
-
+            credentials: "include",
+            body: JSON.stringify(order)
         });
 
-        const data=await res.json();
+        const data = await res.json();
 
-        if(res.status===401){
-
+        if (res.status === 401) {
             alert("Please sign in first.");
-
-            window.location="register.html";
-
+            window.location = "register.html";
             return;
-
         }
 
-        if(data.success){
-            
-    localStorage.removeItem("cart");
-
-    window.location="order-success.html";
-
-}else{
-
-            alert(data.message||"Failed to place order.");
-
+        if (data.success) {
+            localStorage.removeItem("cart");
+            window.location = "order-success.html";
+        } else {
+            if (submitBtn) submitBtn.disabled = false;
+            alert(data.message || "Failed to place order.");
         }
-
-    }catch{
-
+    } catch {
+        if (submitBtn) submitBtn.disabled = false;
         alert("Cannot connect to server.");
-
     }
-
 });
+
 async function generateVoucherPDF(orderData, orderId) {
     const voucherElement = document.createElement("div");
     voucherElement.style.padding = "20px";
-    voucherElement.style.color = "#1e293b";
+    voucherElement.style.color = "#220d20";
     voucherElement.style.background = "#ffffff";
 
     const itemsList = orderData.cart.map(item => `
         <tr>
-            <td style="padding:8px; border-bottom:1px solid #e2e8f0;">${item.name || item.title || 'Item'}</td>
-            <td style="padding:8px; border-bottom:1px solid #e2e8f0; text-align:center;">${item.qty}</td>
-            <td style="padding:8px; border-bottom:1px solid #e2e8f0; text-align:right;">${(Number(item.price) * Number(item.qty)).toLocaleString()} MMK</td>
+            <td style="padding:8px; border-bottom:1px solid #f0e3d4;">${item.name || item.title || 'Item'}</td>
+            <td style="padding:8px; border-bottom:1px solid #f0e3d4; text-align:center;">${item.qty}</td>
+            <td style="padding:8px; border-bottom:1px solid #f0e3d4; text-align:right;">${(Number(item.price) * Number(item.qty)).toLocaleString()} MMK</td>
         </tr>
     `).join("");
 
     voucherElement.innerHTML = `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #cbd5e1; padding: 24px; border-radius: 8px;">
-            <h2 style="text-align: center; color: #2563eb; margin: 0 0 4px 0;">Acai Shop</h2>
-            <p style="text-align: center; font-size: 13px; color: #64748b; margin: 0 0 16px 0;">Order Voucher</p>
-            <hr style="border: none; border-top: 1px solid #e2e8f0; margin-bottom: 16px;">
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 2px solid #220d20; padding: 24px; border-radius: 14px; background: #fffdf9;">
+            <h2 style="text-align: center; color: #4e154c; margin: 0 0 4px 0;">Acai Shop</h2>
+            <p style="text-align: center; font-size: 13px; color: #6e546b; margin: 0 0 16px 0;">Order Voucher</p>
+            <hr style="border: none; border-top: 2px dashed #e2d5c5; margin-bottom: 16px;">
             <p style="margin: 4px 0; font-size: 14px;"><b>Order ID:</b> #${orderId}</p>
             <p style="margin: 4px 0; font-size: 14px;"><b>Name:</b> ${orderData.name}</p>
             <p style="margin: 4px 0; font-size: 14px;"><b>Phone:</b> ${orderData.phone}</p>
@@ -1063,10 +1289,10 @@ async function generateVoucherPDF(orderData, orderId) {
             <br>
             <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
                 <thead>
-                    <tr style="background: #f8fafc; text-align: left;">
-                        <th style="padding:8px; border-bottom:2px solid #cbd5e1;">Item</th>
-                        <th style="padding:8px; border-bottom:2px solid #cbd5e1; text-align:center;">Qty</th>
-                        <th style="padding:8px; border-bottom:2px solid #cbd5e1; text-align:right;">Price</th>
+                    <tr style="background: #f7ead8; text-align: left;">
+                        <th style="padding:8px; border-bottom:2px solid #220d20;">Item</th>
+                        <th style="padding:8px; border-bottom:2px solid #220d20; text-align:center;">Qty</th>
+                        <th style="padding:8px; border-bottom:2px solid #220d20; text-align:right;">Price</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1075,7 +1301,7 @@ async function generateVoucherPDF(orderData, orderId) {
             </table>
             <br>
             <p style="text-align: right; font-size: 14px; margin: 4px 0;">Deli Fee: <b>${Number(orderData.deliFee).toLocaleString()} MMK</b></p>
-            <h3 style="text-align: right; color: #2563eb; margin: 8px 0 0 0;">Total: ${Number(orderData.totalPrice).toLocaleString()} MMK</h3>
+            <h3 style="text-align: right; color: #4e154c; margin: 8px 0 0 0;">Total: ${Number(orderData.totalPrice).toLocaleString()} MMK</h3>
         </div>
     `;
 

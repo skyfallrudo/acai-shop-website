@@ -7,147 +7,263 @@
 
 <link rel="icon" href="./logo.ico?v=2" type="image/x-icon">
 <script src="language.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-
+/* --- Summer Smoothie Stand (Light Default) --- */
 :root {
-    --bg-color: #f8fafc;
-    --text-color: #0f172a;
-    --card-bg: #ffffff;
-    --nav-bg: rgba(255, 255, 255, 0.85);
-    --border-color: rgba(0, 0, 0, 0.08);
-    --primary-blue: #2563eb;
-    --accent-text: #2563eb;
-    --subtext-color: #64748b;
-    --table-bg: rgba(241, 245, 249, 0.8);
-    --highlight-bg: rgba(37, 99, 235, 0.1);
+    --bg-cream: #fff8ee;
+    --bg-sand: #f7ead8;
+    --surface: #ffffff;
+    --ink: #220d20;
+    --muted: #6e546b;
+
+    /* Tropical Açaí Palette */
+    --acai: #4e154c;
+    --acai-deep: #340b33;
+    --berry: #e1416f;
+    --mango: #ffb703;
+    --mint: #2a9d8f;
+    --peach: #ffebd2;
+
+    --border-ink: #220d20;
+    --shadow-ink: #220d20;
+    --soft-line: rgba(34, 13, 32, 0.14);
+    --row-alt: #fdf6ec;
+    --ticker-bg: #4e154c;
+    --ticker-text: #fff8ee;
 }
 
-
+/* --- Summer Night Juice Bar (Dark Mode) --- */
 [data-theme="dark"] {
-    --bg-color: #05080f;
-    --text-color: #ffffff;
-    --card-bg: rgba(15, 23, 42, 0.88);
-    --nav-bg: rgba(3, 7, 18, 0.9);
-    --border-color: rgba(255, 255, 255, 0.08);
-    --primary-blue: #2563eb;
-    --accent-text: #38bdf8;
-    --subtext-color: #94a3b8;
-    --table-bg: rgba(15, 23, 42, 0.5);
-    --highlight-bg: rgba(37, 99, 235, 0.15);
+    --bg-cream: #130914;
+    --bg-sand: #1e0f20;
+    --surface: #261428;
+    --ink: #fff6ea;
+    --muted: #c2a7bf;
+
+    --acai: #7a2475;
+    --acai-deep: #5e195a;
+    --berry: #ff5d8f;
+    --mango: #ffc436;
+    --mint: #52c7b8;
+    --peach: #331934;
+
+    --border-ink: #5d3760;
+    --shadow-ink: #070208;
+    --soft-line: rgba(255, 246, 234, 0.14);
+    --row-alt: #2d1830;
+    --ticker-bg: #2e1231;
+    --ticker-text: #ffc436;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
     -webkit-tap-highlight-color: transparent;
 }
 
-body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
+html, body {
+    width: 100%;
     min-height: 100vh;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
-@keyframes spin {
-    100% { transform: rotate(360deg); }
+/* Subtle organic paper grain overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, .display-font {
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+}
+
+/* --- 1. Top Summer Marquee Strip --- */
+.marquee-strip {
+    width: 100%;
+    background: var(--ticker-bg);
+    color: var(--ticker-text);
+    overflow: hidden;
+    padding: 8px 0;
+    border-bottom: 2px solid var(--border-ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 32px;
+    animation: scroll-marquee 26s linear infinite;
+}
+
+.marquee-track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.marquee-track i {
+    color: var(--mango);
+    font-size: 11px;
+}
+
+@keyframes scroll-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* --- 2. Detached Floating Island Navbar --- */
+.nav-shell {
+    position: sticky;
+    top: 10px;
+    z-index: 120;
+    padding: 0 4%;
+    margin-top: 14px;
 }
 
 nav {
+    max-width: 1060px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 6%;
-    background: var(--nav-bg);
-    backdrop-filter: blur(18px);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid var(--border-color);
+    padding: 10px 18px;
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     cursor: pointer;
 }
 
 .logo img {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: white;
-    padding: 3px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #fff8ee;
+    padding: 2px;
+    border: 2px solid var(--border-ink);
+    object-fit: cover;
+    box-shadow: 2px 2px 0 var(--mango);
+    transition: transform 0.2s ease;
+}
+
+.logo:hover img {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+.logo-text-wrap {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
 }
 
 .logo h2 {
-    font-size: 22px;
-    font-weight: 600;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.logo-sub {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--berry);
 }
 
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
+/* 3D Squircle Buttons */
 .icon-btn {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 50%;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
+    border-radius: 14px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
     text-decoration: none;
     cursor: pointer;
-    transition: 0.3s;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
 .icon-btn:hover {
-    background: var(--primary-blue);
-    color: white;
-    border-color: var(--primary-blue);
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
 
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
 
 .language-select {
-    padding: 8px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-color);
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 14px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    background: var(--bg-cream);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
     outline: none;
     cursor: pointer;
-    font-family: Poppins, sans-serif;
-    backdrop-filter: blur(12px);
+}
+
+.language-select:hover {
+    background: var(--bg-sand);
 }
 
 .language-select option {
-    background: #111827;
-    color: white;
+    background: var(--surface);
+    color: var(--ink);
 }
 
+/* --- 3. Tactile Sub-Nav Strip --- */
 .sub-nav {
+    max-width: 1060px;
+    margin: 16px auto 0;
+    padding: 8px 4% 12px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
-    padding: 14px 6%;
-    background: var(--nav-bg);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-color);
-    position: sticky;
-    top: 83px;
-    z-index: 99;
+    gap: 10px;
     overflow-x: auto;
     white-space: nowrap;
     scrollbar-width: none;
@@ -158,326 +274,879 @@ nav {
 }
 
 .sub-nav a {
-    color: var(--text-color);
+    flex: 0 0 auto;
+    color: var(--ink);
     text-decoration: none;
     font-size: 13px;
-    font-weight: 500;
-    padding: 8px 18px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    transition: all 0.3s ease;
-    display: flex;
+    font-weight: 700;
+    padding: 9px 15px;
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 13px;
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
 .sub-nav a i {
-    color: var(--accent-text);
+    color: var(--berry);
 }
 
-.sub-nav a:hover, .sub-nav a.active {
-    background: var(--primary-blue);
-    border-color: var(--primary-blue);
-    color: white;
+.sub-nav a:hover {
+    background: var(--bg-sand);
     transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
 
-.sub-nav a:hover i, .sub-nav a.active i {
-    color: white;
+.sub-nav a.active {
+    background: var(--acai);
+    color: #ffffff;
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
 
+.sub-nav a.active i {
+    color: var(--mango);
+}
+
+/* --- 4. Main Policy Container --- */
 .container {
-    max-width: 950px;
-    margin: 40px auto;
-    padding: 0 20px;
+    max-width: 1060px;
+    margin: 22px auto 48px;
+    padding: 0 4%;
 }
-
 
 .policy-card {
     position: relative;
-    background: var(--card-bg);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 40px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 30px;
+    padding: 38px 40px;
+    box-shadow: 7px 7px 0 var(--shadow-ink);
     overflow: hidden;
 }
 
-.policy-card:hover::before { opacity: 1; }
+/* Top Summer Dispatch Header */
+.policy-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 24px;
+    margin-bottom: 26px;
+    border-bottom: 2px dashed var(--soft-line);
+    flex-wrap: wrap;
+}
 
-.policy-card > * {
-    position: relative;
-    z-index: 1;
+.policy-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    transform: rotate(-1.5deg);
+    margin-bottom: 14px;
 }
 
 .policy-card h1 {
-    font-size: 28px;
-    color: var(--accent-text);
-    margin-bottom: 20px;
+    font-size: clamp(24px, 3.6vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
     display: flex;
     align-items: center;
     gap: 12px;
+    line-height: 1.15;
 }
 
-.policy-card p {
-    color: var(--subtext-color);
-    line-height: 1.8;
-    margin-bottom: 20px;
+.title-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--berry);
+    color: #ffffff;
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.cod-stamp {
+    background: var(--bg-sand);
+    border: 2px solid var(--border-ink);
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: 4px 4px 0 var(--acai);
+    transform: rotate(2deg);
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.cod-stamp .stamp-top {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--berry);
+}
+
+.cod-stamp .stamp-main {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.policy-lead {
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 26px;
     font-size: 15px;
+    font-weight: 500;
 }
 
+.policy-lead strong {
+    color: var(--ink);
+    font-weight: 800;
+}
+
+/* --- 5. Perforated Açaí Ticket Highlight Box --- */
 .highlight-box {
-    background: var(--highlight-bg);
-    border-left: 4px solid var(--primary-blue);
-    padding: 20px;
-    border-radius: 0 12px 12px 0;
-    margin: 25px 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    background: var(--acai);
+    color: #fff8ee;
+    border: 2px solid var(--border-ink);
+    border-radius: 22px;
+    padding: 24px 30px;
+    margin: 26px 0 34px;
+    box-shadow: 5px 5px 0 var(--mango);
+}
+
+.highlight-box::before,
+.highlight-box::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.highlight-box::before { left: -13px; }
+.highlight-box::after { right: -13px; }
+
+.highlight-text {
+    padding-right: 22px;
+    border-right: 2px dashed rgba(255, 248, 238, 0.35);
 }
 
 .highlight-box h3 {
-    color: var(--accent-text);
-    margin-bottom: 8px;
-    font-size: 18px;
+    color: var(--mango);
+    margin-bottom: 6px;
+    font-size: 19px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.highlight-box p {
+    color: #f7e6f2;
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.highlight-box p strong {
+    color: #ffffff;
+    text-decoration: underline wavy var(--mango) 2px;
+    text-underline-offset: 4px;
+}
+
+.eta-badge {
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid #220d20;
+    border-radius: 16px;
+    padding: 12px 18px;
+    text-align: center;
+    box-shadow: 3px 3px 0 #220d20;
+    transform: rotate(-2deg);
+    white-space: nowrap;
+}
+
+.eta-badge .eta-num {
+    display: block;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.eta-badge .eta-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* --- 6. Menu-Board Delivery Fee Table --- */
+.table-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 10px 0 18px;
+}
+
+.table-heading i {
+    color: var(--berry);
+}
+
+.table-frame {
+    border: 2px solid var(--border-ink);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 var(--shadow-ink);
+    background: var(--surface);
 }
 
 .pricing-table {
     width: 100%;
     border-collapse: collapse;
-    margin: 25px 0;
-    background: var(--table-bg);
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
 }
 
-.pricing-table th, .pricing-table td {
-    padding: 14px 18px;
+.pricing-table thead th {
+    background: var(--acai);
+    color: #fff8ee;
+    padding: 15px 18px;
     text-align: left;
-    border-bottom: 1px solid var(--border-color);
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
     font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    border-bottom: 2px solid var(--border-ink);
 }
 
-.pricing-table th {
-    background: rgba(37, 99, 235, 0.25);
-    color: var(--accent-text);
-    font-weight: 600;
+.pricing-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.pricing-table tbody tr:nth-child(even) {
+    background: var(--row-alt);
+}
+
+.pricing-table tbody tr:hover {
+    background: var(--bg-sand);
 }
 
 .pricing-table td {
-    color: var(--text-color);
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1.5px dashed var(--soft-line);
+    font-size: 14px;
+    color: var(--ink);
+    vertical-align: middle;
 }
 
-.pricing-table tr:last-child td {
+.pricing-table tbody tr:last-child td {
     border-bottom: none;
 }
 
-.badge-time {
+.pricing-table td strong {
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.pricing-table td small {
     display: inline-block;
-    padding: 4px 10px;
-    border-radius: 6px;
+    margin-top: 5px;
+    color: var(--muted);
     font-size: 12px;
-    font-weight: 600;
-    background: rgba(56, 189, 248, 0.2);
-    color: var(--accent-text);
+    line-height: 1.55;
+    font-weight: 500;
 }
 
+/* Mango Price Sticker Pill */
+.fee-pill {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 10px;
+    background: var(--mango);
+    color: #220d20;
+    border: 1.5px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Mint Waiting-Time Pill */
+.badge-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--bg-sand);
+    color: var(--ink);
+    border: 1.5px solid var(--border-ink);
+    white-space: nowrap;
+}
+
+.badge-time::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mint);
+    border: 1px solid var(--border-ink);
+    flex-shrink: 0;
+}
+
+/* --- 7. Pinned Important COD Note Box --- */
+.note-box {
+    margin-top: 28px;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: var(--peach);
+    border: 2px solid var(--border-ink);
+    box-shadow: 4px 4px 0 var(--shadow-ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.note-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--berry);
+    color: #ffffff;
+    border: 2px solid var(--border-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.note-box p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.note-box strong {
+    font-weight: 800;
+    color: var(--acai);
+}
+
+[data-theme="dark"] .note-box strong {
+    color: var(--mango);
+}
+
+/* --- 8. Multi-Column Café Receipt Footer --- */
 footer {
-    margin-top: 60px;
-    padding: 35px 6%;
-    background: var(--nav-bg);
-    border-top: 1px solid var(--border-color);
-    text-align: center;
-    color: var(--subtext-color);
-    font-size: 13px;
+    margin-top: 56px;
+    background: var(--bg-sand);
+    border-top: 2px solid var(--border-ink);
+    padding: 40px 4% 34px;
+    color: var(--ink);
 }
 
+.footer-grid {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
 
-@media(max-width: 768px) {
-    nav { padding: 10px 4% !important; }
-    .logo img { width: 36px; height: 36px; }
-    .logo h2 { font-size: 16px !important; display: block !important; } 
-    
-    .icon-btn { width: 34px; height: 34px; font-size: 13px; }
-    .language-select { padding: 6px 8px; font-size: 12px; }
+.footer-brand h3 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--acai);
+}
 
-    .sub-nav { top: 61px !important; padding: 8px 4% !important; justify-content: flex-start !important; }
-    .sub-nav a { padding: 6px 12px !important; font-size: 11px !important; }
+[data-theme="dark"] .footer-brand h3 {
+    color: var(--mango);
+}
 
-    .container { margin: 16px auto !important; padding: 0 10px !important; }
-    
-    .policy-card { padding: 16px 12px !important; border-radius: 16px !important; }
-    .policy-card h1 { font-size: 18px !important; gap: 8px !important; margin-bottom: 14px; }
-    .policy-card p { font-size: 12px !important; line-height: 1.6 !important; margin-bottom: 14px; }
+.footer-brand p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
 
-    .highlight-box { padding: 12px 14px !important; margin: 16px 0 !important; border-left-width: 3px; }
-    .highlight-box h3 { font-size: 14px !important; margin-bottom: 6px; }
-    .highlight-box p { font-size: 12px !important; margin-bottom: 0 !important; }
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
-    .policy-card h3[style*="margin-top"] { font-size: 15px !important; margin-top: 20px !important; margin-bottom: 10px !important; }
+.footer-links a {
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.15s;
+}
 
-    
-    .pricing-table { display: table; width: 100%; }
-    .pricing-table th, .pricing-table td {
-        padding: 10px 10px !important;
-        font-size: 11px !important; 
+.footer-links a:hover {
+    background: var(--mango);
+    color: #220d20;
+}
+
+.receipt-credits {
+    background: var(--surface);
+    border: 2px dashed var(--border-ink);
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+.receipt-credits .receipt-head {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--berry);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.receipt-credits p {
+    margin: 0 0 4px 0;
+}
+
+/* --- Responsive Mobile & Tablet --- */
+@media (max-width: 768px) {
+    .nav-shell {
+        top: 6px;
+        padding: 0 3%;
+        margin-top: 8px;
     }
+
+    nav {
+        padding: 8px 12px;
+        border-radius: 18px;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+
+    .logo h2 {
+        font-size: 17px;
+    }
+
+    .logo-sub {
+        font-size: 8.5px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .language-select {
+        height: 36px;
+        padding: 0 8px;
+        font-size: 11.5px;
+        border-radius: 11px;
+    }
+
+    .sub-nav {
+        justify-content: flex-start;
+        padding: 8px 3% 10px;
+        margin-top: 10px;
+        gap: 7px;
+    }
+
+    .sub-nav a {
+        padding: 7px 11px;
+        font-size: 11.5px;
+        border-radius: 11px;
+    }
+
+    .container {
+        margin: 14px auto 34px;
+        padding: 0 3%;
+    }
+
+    .policy-card {
+        padding: 20px 16px;
+        border-radius: 22px;
+        box-shadow: 4px 4px 0 var(--shadow-ink);
+    }
+
+    .policy-hero {
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+    }
+
+    .title-icon-box {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        border-radius: 11px;
+    }
+
+    .cod-stamp {
+        transform: rotate(0deg);
+        width: 100%;
+        padding: 9px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .policy-lead {
+        font-size: 13px;
+        line-height: 1.65;
+        margin-bottom: 18px;
+    }
+
+    .highlight-box {
+        grid-template-columns: 1fr;
+        padding: 18px 16px;
+        gap: 14px;
+        margin: 18px 0 24px;
+    }
+
+    .highlight-box::before,
+    .highlight-box::after {
+        display: none;
+    }
+
+    .highlight-text {
+        padding-right: 0;
+        padding-bottom: 14px;
+        border-right: none;
+        border-bottom: 2px dashed rgba(255, 248, 238, 0.35);
+    }
+
+    .highlight-box h3 {
+        font-size: 15.5px;
+    }
+
+    .highlight-box p {
+        font-size: 12.5px;
+    }
+
+    .eta-badge {
+        transform: rotate(0deg);
+        display: inline-flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 14px;
+    }
+
+    .eta-badge .eta-num {
+        font-size: 18px;
+    }
+
+    .table-heading {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    .table-frame {
+        border-radius: 16px;
+        box-shadow: 3px 3px 0 var(--shadow-ink);
+    }
+
+    .pricing-table thead th,
+    .pricing-table td {
+        padding: 10px 9px;
+        font-size: 11.5px;
+    }
+
     .pricing-table td small {
-        font-size: 9.5px !important; 
-        line-height: 1.4;
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    .fee-pill {
+        padding: 3px 7px;
+        font-size: 11px;
+        border-radius: 8px;
+        box-shadow: 1px 2px 0 var(--shadow-ink);
     }
 
     .badge-time {
-        padding: 3px 7px !important;
-        font-size: 10px !important;
+        padding: 3px 7px;
+        font-size: 10px;
+        border-radius: 8px;
+        gap: 4px;
     }
 
-    footer {
-        margin-top: 40px;
-        padding: 25px 4%;
-        font-size: 11px !important;
+    .badge-time::before {
+        width: 6px;
+        height: 6px;
     }
-    footer div {
-        padding: 8px 10px !important;
-        margin-top: 8px !important;
+
+    .note-box {
+        padding: 14px;
+        gap: 11px;
+        margin-top: 20px;
     }
-    footer p {
-        font-size: 11px !important;
+
+    .note-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+    }
+
+    .note-box p {
+        font-size: 12.5px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
     }
 }
 </style>
 </head>
-<body data-theme="dark">
+<body data-theme="light">
 
-<nav>
-<div class="logo" onclick="window.location.href='index.html'">
-    <img src="logo.jpg" alt="Acai Shop">
-    <h2>Acai Shop</h2>
+<div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+        <span><i class="fa-solid fa-truck-fast"></i> CASH ON DELIVERY AVAILABLE</span>
+        <span><i class="fa-solid fa-sun"></i> YANGON &amp; NATIONWIDE SHIPPING</span>
+        <span><i class="fa-solid fa-clock"></i> ESTIMATED DELIVERY WITHIN 3 DAYS</span>
+        <span><i class="fa-solid fa-heart"></i> SAFE &amp; CAREFUL PACKAGING</span>
+        <span><i class="fa-solid fa-truck-fast"></i> CASH ON DELIVERY AVAILABLE</span>
+        <span><i class="fa-solid fa-sun"></i> YANGON &amp; NATIONWIDE SHIPPING</span>
+        <span><i class="fa-solid fa-clock"></i> ESTIMATED DELIVERY WITHIN 3 DAYS</span>
+        <span><i class="fa-solid fa-heart"></i> SAFE &amp; CAREFUL PACKAGING</span>
+    </div>
 </div>
-<div class="nav-right">
-    <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
-        <i class="fa-solid fa-sun" id="theme-icon"></i>
-    </button>
-    <select class="language-select" onchange="changeLanguage(this.value)">
-        <option value="en">English</option>
-        <option value="mm">မြန်မာ</option>
-    </select>
+
+<div class="nav-shell">
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'">
+            <img src="logo.jpg" alt="Acai Shop">
+            <div class="logo-text-wrap">
+                <h2>Acai Shop</h2>
+                <span class="logo-sub">Delivery Desk</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <i class="fa-solid fa-moon" id="theme-icon"></i>
+            </button>
+            <select class="language-select" onchange="changeLanguage(this.value)">
+                <option value="en">EN</option>
+                <option value="mm">မြန်မာ</option>
+            </select>
+        </div>
+    </nav>
 </div>
-</nav>
 
 <div class="sub-nav">
-  <a href="index.html"><i class="fa-solid fa-house"></i> <span data-lang="home">Homepage</span></a>
-  <a href="cart.html"><i class="fa-solid fa-bag-shopping"></i> <span data-lang="checkout">Checkout</span></a>
-  <a href="my-orders.html"><i class="fa-solid fa-box-archive"></i> <span data-lang="myOrders">My Orders</span></a>
-  <a href="waiting.html" class="active"><i class="fa-solid fa-clock"></i> <span data-lang="waitingTime">Waiting Time</span></a>
-  <a href="support.html"><i class="fa-solid fa-headset"></i> <span data-lang="customerSupport">Customer Support</span></a>
+    <a href="index.html"><i class="fa-solid fa-house"></i> <span data-lang="home">Homepage</span></a>
+    <a href="cart.html"><i class="fa-solid fa-bag-shopping"></i> <span data-lang="checkout">Checkout</span></a>
+    <a href="my-orders.html"><i class="fa-solid fa-box-archive"></i> <span data-lang="myOrders">My Orders</span></a>
+    <a href="waiting.html" class="active"><i class="fa-solid fa-clock"></i> <span data-lang="waitingTime">Waiting Time</span></a>
+    <a href="support.html"><i class="fa-solid fa-headset"></i> <span data-lang="customerSupport">Customer Support</span></a>
 </div>
 
 <div class="container">
     <div class="policy-card">
-        <h1><i class="fa-solid fa-truck-fast"></i> <span data-lang="waitingTitlePolicy">Waiting Time Policy</span></h1>
-        
-        <p data-lang="waitingDesc1">At Acai Shop, we work alongside <strong>Our Partnership Delivery</strong> to ensure your packages reach you securely. Below are our regional delivery fees and waiting times. You can comfortably shop using our <strong>Cash on Delivery (COD)</strong> system with no prepayment required.</p>
+        <div class="policy-hero">
+            <div>
+                <div class="policy-kicker">
+                    <i class="fa-solid fa-sun"></i> Dispatch Menu • Summer Shipping
+                </div>
+                <h1>
+                    <span class="title-icon-box"><i class="fa-solid fa-truck-fast"></i></span>
+                    <span data-lang="waitingTitlePolicy">Waiting Time Policy</span>
+                </h1>
+            </div>
 
-        <div class="highlight-box">
-            <h3><i class="fa-solid fa-circle-info"></i> <span data-lang="deliveryPolicyTitle">Delivery Policy & Timeframe</span></h3>
-            <p data-lang="deliveryPolicyDesc">Orders are typically delivered within <strong>3 days</strong> depending on transportation and regional logistics conditions.</p>
+            <div class="cod-stamp">
+                <span class="stamp-top">No Prepayment Needed</span>
+                <span class="stamp-main">100% Cash On Delivery</span>
+            </div>
         </div>
 
-        <h3 style="color: var(--accent-text); margin-top: 30px; margin-bottom: 15px;">
-            <i class="fa-solid fa-map-location-dot"></i> <span data-lang="feeTableTitle">Delivery Fee & Region Table</span>
+        <p class="policy-lead" data-lang="waitingDesc1">
+            At Acai Shop, we work alongside <strong>Our Partnership Delivery</strong> to ensure your packages reach you securely. Below are our regional delivery fees and waiting times. You can comfortably shop using our <strong>Cash on Delivery (COD)</strong> system with no prepayment required.
+        </p>
+
+        <div class="highlight-box">
+            <div class="highlight-text">
+                <h3><i class="fa-solid fa-circle-info"></i> <span data-lang="deliveryPolicyTitle">Delivery Policy &amp; Timeframe</span></h3>
+                <p data-lang="deliveryPolicyDesc">Orders are typically delivered within <strong>3 days</strong> depending on transportation and regional logistics conditions.</p>
+            </div>
+            <div class="eta-badge">
+                <span class="eta-num">~3 Days</span>
+                <span class="eta-label">Standard ETA</span>
+            </div>
+        </div>
+
+        <h3 class="table-heading">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span data-lang="feeTableTitle">Delivery Fee &amp; Region Table</span>
         </h3>
 
-        <table class="pricing-table">
-            <thead>
-                <tr>
-                    <th data-lang="tableColRegion">Region / Township Details</th>
-                    <th data-lang="tableColFee">Delivery Fee</th>
-                    <th data-lang="tableColTime">Waiting Time</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong><span data-lang="yangonT1Title">Yangon (3,500 MMK Townships)</span></strong><br><small data-lang="yangonT1Sub">Lanmadaw, Latha, Pabedan, Kyauktada, Pazundaung, Botahtaung, Kyimyindaing, Ahlone, Sanchaung, Insein, Mayangone, Hlaing, Kamayut, South Okkalapa, Thingangyun, Yankin, Dawbon, Thaketa, Tamwe, Bahan, Mingalar Taung Nyunt, Dagon</small></td>
-                    <td>3,500 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="yangonT2Title">Yangon (4,000 MMK Townships)</span></strong><br><small data-lang="yangonT2Sub">Hlaingtharyar, Shwepyithar, North Okkalapa, South Dagon, North Dagon, East Dagon, Dagon Seikkan, Dala, Thanlyin (Up to Kyaik Khauk Pagoda)</small></td>
-                    <td>4,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="yangonT3Title">Yangon (4,500 MMK Townships)</span></strong><br><small data-lang="yangonT3Sub">Hmawbi (Up to City Market), Hlegu (Up to City Market)</small></td>
-                    <td>4,500 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="mandalay">Mandalay</span></strong></td>
-                    <td>5,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="naypyitaw">Naypyitaw</span></strong></td>
-                    <td>5,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="sagaing">Sagaing Region</span></strong></td>
-                    <td>5,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="bago">Bago Region</span></strong></td>
-                    <td>5,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="magway">Magway Region</span></strong></td>
-                    <td>5,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="ayeyarwady">Ayeyarwady Region</span></strong></td>
-                    <td>5,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="mon">Mon State</span></strong></td>
-                    <td>5,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="shan">Shan State</span></strong></td>
-                    <td>5,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-                <tr>
-                    <td><strong><span data-lang="myawaddy">Myawaddy</span></strong></td>
-                    <td>7,000 MMK</td>
-                    <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-frame">
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th data-lang="tableColRegion">Region / Township Details</th>
+                        <th data-lang="tableColFee">Delivery Fee</th>
+                        <th data-lang="tableColTime">Waiting Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong><span data-lang="yangonT1Title">Yangon (3,500 MMK Townships)</span></strong><br><small data-lang="yangonT1Sub">Lanmadaw, Latha, Pabedan, Kyauktada, Pazundaung, Botahtaung, Kyimyindaing, Ahlone, Sanchaung, Insein, Mayangone, Hlaing, Kamayut, South Okkalapa, Thingangyun, Yankin, Dawbon, Thaketa, Tamwe, Bahan, Mingalar Taung Nyunt, Dagon</small></td>
+                        <td><span class="fee-pill">3,500 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="yangonT2Title">Yangon (4,000 MMK Townships)</span></strong><br><small data-lang="yangonT2Sub">Hlaingtharyar, Shwepyithar, North Okkalapa, South Dagon, North Dagon, East Dagon, Dagon Seikkan, Dala, Thanlyin (Up to Kyaik Khauk Pagoda)</small></td>
+                        <td><span class="fee-pill">4,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="yangonT3Title">Yangon (4,500 MMK Townships)</span></strong><br><small data-lang="yangonT3Sub">Hmawbi (Up to City Market), Hlegu (Up to City Market)</small></td>
+                        <td><span class="fee-pill">4,500 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="mandalay">Mandalay</span></strong></td>
+                        <td><span class="fee-pill">5,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="naypyitaw">Naypyitaw</span></strong></td>
+                        <td><span class="fee-pill">5,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="sagaing">Sagaing Region</span></strong></td>
+                        <td><span class="fee-pill">5,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="bago">Bago Region</span></strong></td>
+                        <td><span class="fee-pill">5,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="magway">Magway Region</span></strong></td>
+                        <td><span class="fee-pill">5,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="ayeyarwady">Ayeyarwady Region</span></strong></td>
+                        <td><span class="fee-pill">5,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="mon">Mon State</span></strong></td>
+                        <td><span class="fee-pill">5,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="shan">Shan State</span></strong></td>
+                        <td><span class="fee-pill">5,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong><span data-lang="myawaddy">Myawaddy</span></strong></td>
+                        <td><span class="fee-pill">7,000 MMK</span></td>
+                        <td><span class="badge-time" data-lang="within3Days">Within 3 Days</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-        <p style="margin-top: 25px;"><strong data-lang="importantNoteHeading">Important Note:</strong> <span data-lang="importantNoteDesc">Since we use **Cash on Delivery (COD)**, please keep your phone reachable for the delivery rider and ensure your delivery address details are accurate.</span></p>
+        <div class="note-box">
+            <div class="note-icon">
+                <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <p>
+                <strong data-lang="importantNoteHeading">Important Note:</strong>
+                <span data-lang="importantNoteDesc">Since we use <strong>Cash on Delivery (COD)</strong>, please keep your phone reachable for the delivery rider and ensure your delivery address details are accurate.</span>
+            </p>
+        </div>
     </div>
 </div>
 
 <footer>
-    <p>© 2026 Acai Shop • All Rights Reserved</p>
-    <p data-lang="footerPartner">Safe Delivery Partner • Quality • Speed • Trust</p>
-    <div style="border:1px solid var(--border-color);padding:10px 15px;display:inline-block;border-radius:10px;margin-top:12px;background:var(--card-bg);">
-        <p style="margin:0 0 4px 0;" data-lang="developer">Developer and Founder: Rudox</p>
-        <p style="margin:0;" data-lang="creativeLead">Creative lead and Co-founder: Valrqx</p>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h3>Acai Shop</h3>
+            <p data-lang="footerPartner">Safe Delivery Partner • Quality • Speed • Trust</p>
+            <p>© 2026 Acai Shop • All Rights Reserved</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html" data-lang="home">Homepage</a>
+            <a href="cart.html" data-lang="checkout">Checkout</a>
+            <a href="my-orders.html" data-lang="myOrders">My Orders</a>
+            <a href="support.html" data-lang="customerSupport">Customer Support</a>
+        </div>
+
+        <div class="receipt-credits">
+            <span class="receipt-head">★ Menu Crafted By</span>
+            <p data-lang="developer">Developer and Founder: Rudox</p>
+            <p data-lang="creativeLead">Creative lead and Co-founder: Valrqx</p>
+        </div>
     </div>
 </footer>
 
 <script>
 const themeToggleBtn = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
-const currentTheme = localStorage.getItem("theme") || "dark";
+const currentTheme = localStorage.getItem("theme") || "light";
 
 document.body.setAttribute("data-theme", currentTheme);
 updateThemeIcon(currentTheme);
@@ -485,7 +1154,7 @@ updateThemeIcon(currentTheme);
 themeToggleBtn.addEventListener("click", () => {
     let theme = document.body.getAttribute("data-theme");
     let newTheme = theme === "dark" ? "light" : "dark";
-    
+
     document.body.setAttribute("data-theme", newTheme);
     localStorage.setItem("theme", newTheme);
     updateThemeIcon(newTheme);

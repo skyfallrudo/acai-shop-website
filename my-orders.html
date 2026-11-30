@@ -7,220 +7,402 @@
 
 <link rel="icon" href="./logo.ico?v=2" type="image/x-icon">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- Google Fonts & Language Script -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="language.js"></script>
 
 <style>
-/* --- Light Mode (Default) --- */
+/* --- Calm Sun-Washed Summer Theme (Light Default) --- */
 :root {
-    --bg-color: #f8fafc;
-    --text-color: #0f172a;
-    --card-bg: #ffffff;
-    --nav-bg: rgba(255, 255, 255, 0.85);
-    --border-color: rgba(0, 0, 0, 0.08);
-    --primary-blue: #2563eb;
-    --accent-text: #2563eb;
-    --subtext-color: #64748b;
-    --item-bg: rgba(241, 245, 249, 0.8);
+    --bg-cream: #fff8ee;
+    --bg-sand: #f7ead8;
+    --surface: #ffffff;
+    --ink: #220d20;
+    --muted: #6e546b;
+
+    /* Calm Static Summer Background Glows */
+    --bg-top: #fffaf3;
+    --bg-bottom: #fdecd7;
+    --glow-sun: rgba(255, 190, 78, 0.30);
+    --glow-guava: rgba(255, 138, 168, 0.20);
+    --glow-mint: rgba(82, 202, 186, 0.15);
+
+    /* Tropical Açaí Palette */
+    --acai: #4e154c;
+    --berry: #e1416f;
+    --mango: #ffb703;
+    --mint: #2a9d8f;
+    --peach: #ffebd2;
+
+    --border-ink: #220d20;
+    --shadow-ink: #220d20;
+    --soft-line: rgba(34, 13, 32, 0.14);
+    --item-bg: #fdf6ec;
 }
 
-/* --- Dark Mode --- */
+/* --- Calm Summer Night Theme (Dark Mode) --- */
 [data-theme="dark"] {
-    --bg-color: #05080f;
-    --text-color: #ffffff;
-    --card-bg: rgba(15, 23, 42, 0.86);
-    --nav-bg: rgba(3, 7, 18, 0.9);
-    --border-color: rgba(255, 255, 255, 0.08);
-    --primary-blue: #2563eb;
-    --accent-text: #38BDF8;
-    --subtext-color: #94A3B8;
-    --item-bg: rgba(30, 41, 59, 0.45);
+    --bg-cream: #140915;
+    --bg-sand: #1f1021;
+    --surface: #261428;
+    --ink: #fff6ea;
+    --muted: #c2a7bf;
+
+    --bg-top: #150916;
+    --bg-bottom: #210e23;
+    --glow-sun: rgba(255, 184, 54, 0.13);
+    --glow-guava: rgba(235, 86, 135, 0.15);
+    --glow-mint: rgba(82, 199, 184, 0.09);
+
+    --acai: #7a2475;
+    --berry: #ff5d8f;
+    --mango: #ffc436;
+    --mint: #52c7b8;
+    --peach: #331934;
+
+    --border-ink: #5d3760;
+    --shadow-ink: #070208;
+    --soft-line: rgba(255, 246, 234, 0.14);
+    --item-bg: #1e0f20;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
     -webkit-tap-highlight-color: transparent;
 }
 
-body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    padding: 20px 16px;
-    min-height: 100vh;
-    position: relative;
+html, body {
+    width: 100%;
+    min-height: 100dvh;
     overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Background Animations & Glow */
-@keyframes spin {
-    100% { transform: rotate(360deg); }
+body {
+    color: var(--ink);
+    padding: 18px 16px 48px;
+    min-height: 100dvh;
+    position: relative;
+    background-color: var(--bg-cream);
+    background-image:
+        radial-gradient(circle at 12% 14%, var(--glow-sun) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, var(--glow-guava) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, var(--glow-mint) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle organic paper grain overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, .order-id, .final-amount {
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
 }
 
 .container {
-    max-width: 950px;
-    margin: auto;
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
 }
 
+/* --- Floating Top Bar --- */
 .header-bar {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 26px;
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 20px;
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
 
 .back {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: var(--subtext-color);
+    gap: 9px;
+    padding: 8px 14px;
+    border-radius: 13px;
+    background: var(--bg-sand);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
     text-decoration: none;
-    font-weight: 500;
-    font-size: 15px;
-    transition: color 0.2s;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-weight: 800;
+    font-size: 13.5px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
 .back:hover {
-    color: var(--accent-text);
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
+}
+
+.back:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
 
 .header-right {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
 }
 
 .icon-btn {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 50%;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
+    border-radius: 13px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
     text-decoration: none;
     cursor: pointer;
-    transition: 0.3s;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
 .icon-btn:hover {
-    background: var(--primary-blue);
-    color: white;
-    border-color: var(--primary-blue);
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
+}
+
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
 
 .language-select {
-    padding: 6px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-color);
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 13px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    background: var(--bg-cream);
+    color: var(--ink);
     outline: none;
     cursor: pointer;
-    font-size: 13px;
-    backdrop-filter: blur(10px);
+    font-size: 12.5px;
+    font-weight: 700;
 }
 
 .language-select option {
-    background: #111827;
-    color: white;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+/* --- Page Title Header --- */
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 0 4px;
 }
 
 h1 {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-    font-size: 28px;
-    font-weight: 600;
+    gap: 13px;
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
 }
 
-/* Card with Rainbow Hover Effect */
+.title-badge-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: var(--acai);
+    color: var(--mango);
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.receipt-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+}
+
+/* --- Café Order Receipt Card --- */
 .card {
     position: relative;
-    background: var(--card-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 22px;
-    margin-bottom: 22px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border-ink);
+    border-radius: 26px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 6px 6px 0 var(--shadow-ink);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.card:hover::before { opacity: 1; }
-
-.card > * {
-    position: relative;
-    z-index: 1;
+.card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--acai);
 }
 
 .top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 2px dashed var(--soft-line);
 }
 
 .order-id {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--accent-text);
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--acai);
+    letter-spacing: -0.01em;
+}
+
+[data-theme="dark"] .order-id {
+    color: var(--mango);
 }
 
 .time {
-    color: var(--subtext-color);
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
     margin-top: 4px;
 }
 
+/* --- High-Contrast Status Stamp Badges --- */
 .badge {
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 12px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
 }
 
-.Pending { background: rgba(100, 116, 139, 0.2); color: #CBD5E1; border: 1px solid rgba(203, 213, 225, 0.3); }
-.Confirmed { background: rgba(37, 99, 235, 0.2); color: #60A5FA; border: 1px solid rgba(96, 165, 250, 0.3); }
-.Processing { background: rgba(234, 88, 12, 0.2); color: #FB923C; border: 1px solid rgba(251, 146, 60, 0.3); }
-.Shipped { background: rgba(147, 51, 234, 0.2); color: #C084FC; border: 1px solid rgba(192, 132, 252, 0.3); }
-.Delivered { background: rgba(22, 163, 74, 0.2); color: #4ADE80; border: 1px solid rgba(74, 222, 128, 0.3); }
-.Cancelled { background: rgba(220, 38, 38, 0.2); color: #F87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+.badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid #220d20;
+    flex-shrink: 0;
+}
 
+.Pending { background: #f3e8d8; color: #523b2a; }
+.Pending::before { background: #a88b73; }
+
+.Confirmed { background: #dbeafe; color: #1e3a8a; }
+.Confirmed::before { background: #3b82f6; }
+
+.Processing { background: #ffedd5; color: #9a3412; }
+.Processing::before { background: #f97316; }
+
+.Shipped { background: #f3e8ff; color: #581c87; }
+.Shipped::before { background: #a855f7; }
+
+.Delivered { background: #dcfce7; color: #14532d; }
+.Delivered::before { background: #22c55e; }
+
+.Cancelled { background: #fee2e2; color: #991b1b; }
+.Cancelled::before { background: #ef4444; }
+
+/* --- Receipt Items Box --- */
 .items {
     margin: 18px 0;
-    padding: 14px 16px;
+    padding: 12px 16px;
     background: var(--item-bg);
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    border: 2px solid var(--border-ink);
 }
 
 .item {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1.5px dashed var(--soft-line);
     font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
 }
 
-.item:last-child { border: none; }
+.item span:last-child {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    color: var(--acai);
+    white-space: nowrap;
+}
 
+[data-theme="dark"] .item span:last-child {
+    color: var(--mango);
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+/* --- Customer & Delivery Info Grid --- */
 .info {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -229,65 +411,213 @@ h1 {
 }
 
 .info div {
-    background: var(--item-bg);
-    padding: 10px 12px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
+    background: var(--bg-sand);
+    padding: 10px 13px;
+    border-radius: 13px;
+    font-size: 13px;
+    color: var(--ink);
+    border: 1.5px solid var(--border-ink);
     word-break: break-word;
+    line-height: 1.45;
+}
+
+.info b {
+    font-weight: 800;
 }
 
 .info i {
     width: 20px;
-    color: var(--accent-text);
+    color: var(--berry);
 }
 
+/* --- Receipt Totals Summary --- */
 .summary {
     margin-top: 18px;
-    border-top: 1px solid var(--border-color);
-    padding-top: 14px;
+    border-top: 2px dashed var(--soft-line);
+    padding-top: 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
     font-size: 14px;
-    color: var(--subtext-color);
+    font-weight: 600;
+    color: var(--muted);
 }
 
 .row {
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
-.final {
-    border-top: 1px solid var(--border-color);
-    padding-top: 10px;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-color);
+.row.final {
+    margin-top: 6px;
+    padding: 13px 16px;
+    border-radius: 15px;
+    background: var(--peach);
+    border: 2px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
 }
 
+.final-amount {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--acai);
+}
+
+[data-theme="dark"] .final-amount {
+    color: var(--mango);
+}
+
+/* --- Friendly Empty State --- */
 .empty {
     text-align: center;
-    padding: 60px 20px;
-    background: var(--card-bg);
-    border-radius: 24px;
-    border: 1px solid var(--border-color);
+    padding: 54px 24px;
+    background: var(--surface);
+    border-radius: 28px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 6px 6px 0 var(--shadow-ink);
 }
 
-.empty h2 { font-size: 20px; margin-bottom: 6px; }
-.empty p { color: var(--subtext-color); font-size: 14px; }
+.empty-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 4px 4px 0 var(--shadow-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    transform: rotate(-4deg);
+}
 
-@media (max-width: 480px) {
-    h1 { font-size: 22px; }
-    .order-id { font-size: 20px; }
-    .card { padding: 18px 14px; border-radius: 20px; }
-    .info { grid-template-columns: 1fr; }
+.empty h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--ink);
+}
+
+.empty p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.empty-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 15px;
+    background: var(--acai);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 4px 0 var(--shadow-ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.empty-shop-btn:hover {
+    background: var(--berry);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--shadow-ink);
+}
+
+.empty-shop-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 560px) {
+    body {
+        padding: 12px 12px 40px;
+    }
+
+    .header-bar {
+        padding: 8px 10px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+    }
+
+    .back {
+        padding: 7px 11px;
+        font-size: 12.5px;
+        border-radius: 11px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .language-select {
+        height: 36px;
+        padding: 0 9px;
+        font-size: 11.5px;
+        border-radius: 11px;
+    }
+
+    .title-badge-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .receipt-tag {
+        display: none;
+    }
+
+    .card {
+        padding: 18px 15px;
+        border-radius: 20px;
+        box-shadow: 4px 4px 0 var(--shadow-ink);
+    }
+
+    .order-id {
+        font-size: 19px;
+    }
+
+    .badge {
+        padding: 5px 11px;
+        font-size: 11.5px;
+    }
+
+    .info {
+        grid-template-columns: 1fr;
+    }
+
+    .item {
+        font-size: 13px;
+    }
+
+    .row.final {
+        padding: 11px 13px;
+        font-size: 15px;
+    }
+
+    .final-amount {
+        font-size: 17px;
+    }
 }
 </style>
 </head>
 
-<body data-theme="dark">
+<body data-theme="light">
 
 <div class="container">
 
@@ -298,22 +628,26 @@ h1 {
     </a>
 
     <div class="header-right">
-      <!-- Light / Dark Mode Toggle Button -->
       <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
-          <i class="fa-solid fa-sun" id="theme-icon"></i>
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
       </button>
 
-      <select class="language-select" onchange="changeLanguage(this.value)">
-        <option value="en">English</option>
+      <select class="language-select" onchange="handleLangSwitch(this.value)">
+        <option value="en">EN</option>
         <option value="mm">မြန်မာ</option>
       </select>
     </div>
   </div>
 
-  <h1>
-    <i class="fa-solid fa-box-archive" style="color: var(--accent-text);"></i>
-    <span data-lang="myOrders">My Orders</span>
-  </h1>
+  <div class="page-head">
+    <h1>
+      <span class="title-badge-icon"><i class="fa-solid fa-receipt"></i></span>
+      <span data-lang="myOrders">My Orders</span>
+    </h1>
+    <span class="receipt-tag">
+      <i class="fa-solid fa-sun"></i> Order Receipts
+    </span>
+  </div>
 
   <div id="orders"></div>
 
@@ -323,7 +657,7 @@ h1 {
 /* --- Dark/Light Mode Toggle Logic --- */
 const themeToggleBtn = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
-const currentTheme = localStorage.getItem("theme") || "dark";
+const currentTheme = localStorage.getItem("theme") || "light";
 
 document.body.setAttribute("data-theme", currentTheme);
 updateThemeIcon(currentTheme);
@@ -331,7 +665,7 @@ updateThemeIcon(currentTheme);
 themeToggleBtn.addEventListener("click", () => {
     let theme = document.body.getAttribute("data-theme");
     let newTheme = theme === "dark" ? "light" : "dark";
-    
+
     document.body.setAttribute("data-theme", newTheme);
     localStorage.setItem("theme", newTheme);
     updateThemeIcon(newTheme);
@@ -383,6 +717,15 @@ if (typeof translations !== 'undefined') {
   translations.mm.lblTotal = "စုစုပေါင်း";
 }
 
+function handleLangSwitch(val) {
+  if (typeof changeLanguage === "function") {
+    changeLanguage(val);
+  } else {
+    localStorage.setItem("language", val);
+  }
+  loadMyOrders();
+}
+
 function getStatusText(status, lang) {
   const statusMap = {
     Pending: { en: "Pending", mm: "ဆိုင်းငံ့ထားဆဲ" },
@@ -397,6 +740,19 @@ function getStatusText(status, lang) {
     return statusMap[key][lang] || statusMap[key].en;
   }
   return key;
+}
+
+function renderEmpty(container, t) {
+  container.innerHTML = `
+  <div class="empty">
+    <div class="empty-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+    <h2 data-lang="noOrders">${t.noOrders || "No Orders Yet"}</h2>
+    <p data-lang="noOrdersDesc">${t.noOrdersDesc || "Your placed orders will appear here."}</p>
+    <a href="shop.html" class="empty-shop-btn">
+      <i class="fa-solid fa-store"></i>
+      <span data-lang="shopNow">${t.shopNow || "Shop Now"}</span>
+    </a>
+  </div>`;
 }
 
 // Fetch and Render Orders
@@ -417,11 +773,7 @@ function loadMyOrders() {
   })
   .then(orders => {
     if (!orders || !Array.isArray(orders) || orders.length === 0) {
-      container.innerHTML = `
-      <div class="empty">
-        <h2 data-lang="noOrders">${t.noOrders || "No Orders Yet"}</h2>
-        <p data-lang="noOrdersDesc">${t.noOrdersDesc || "Your placed orders will appear here."}</p>
-      </div>`;
+      renderEmpty(container, t);
       return;
     }
 
@@ -455,7 +807,7 @@ function loadMyOrders() {
         <div class="top">
           <div>
             <div class="order-id">${order.order_code || ("Order #" + order.id)}</div>
-            <div class="time">${order.created_at || ""}</div>
+            <div class="time"><i class="fa-regular fa-clock"></i> ${order.created_at || ""}</div>
           </div>
           <div class="badge ${statusClass}">
             ${statusDisplay}
@@ -490,7 +842,7 @@ function loadMyOrders() {
           </div>
           <div class="row final">
             <span>${t.lblTotal || "Total"}</span>
-            <span>${Number(order.total || 0).toLocaleString()} MMK</span>
+            <span class="final-amount">${Number(order.total || 0).toLocaleString()} MMK</span>
           </div>
         </div>
       </div>`;
@@ -498,11 +850,7 @@ function loadMyOrders() {
 
   })
   .catch(() => {
-    container.innerHTML = `
-    <div class="empty">
-      <h2 data-lang="noOrders">${t.noOrders || "No Orders Yet"}</h2>
-      <p data-lang="noOrdersDesc">${t.noOrdersDesc || "Your placed orders will appear here."}</p>
-    </div>`;
+    renderEmpty(container, t);
   });
 }
 

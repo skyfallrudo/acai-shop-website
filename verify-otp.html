@@ -15,29 +15,87 @@
   gtag('config', 'G-F00XQ96WFJ');
 </script>
 
-
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="language.js"></script>
 
 <style>
+/* --- Calm Sun-Washed Summer Theme (Light Default) --- */
+:root {
+    --bg-cream: #fff8ee;
+    --bg-sand: #f7ead8;
+    --surface: #ffffff;
+    --ink: #220d20;
+    --muted: #6e546b;
+
+    /* Calm Static Summer Background Glows */
+    --bg-top: #fffaf3;
+    --bg-bottom: #fdecd7;
+    --glow-sun: rgba(255, 190, 78, 0.32);
+    --glow-guava: rgba(255, 138, 168, 0.21);
+    --glow-mint: rgba(82, 202, 186, 0.16);
+
+    /* Tropical Açaí Palette */
+    --acai: #4e154c;
+    --berry: #e1416f;
+    --mango: #ffb703;
+    --mint: #2a9d8f;
+
+    --border-ink: #220d20;
+    --shadow-ink: #220d20;
+    --soft-line: rgba(34, 13, 32, 0.14);
+    --input-bg: #fffaf2;
+    --success-bg: #dcfce7;
+    --success-ink: #14532d;
+    --error-bg: #fee2e2;
+    --error-ink: #991b1b;
+}
+
+/* --- Calm Summer Night Theme (Dark Mode) --- */
+[data-theme="dark"] {
+    --bg-cream: #140915;
+    --bg-sand: #1f1021;
+    --surface: #261428;
+    --ink: #fff6ea;
+    --muted: #c2a7bf;
+
+    --bg-top: #150916;
+    --bg-bottom: #210e23;
+    --glow-sun: rgba(255, 184, 54, 0.13);
+    --glow-guava: rgba(235, 86, 135, 0.15);
+    --glow-mint: rgba(82, 199, 184, 0.09);
+
+    --acai: #7a2475;
+    --berry: #ff5d8f;
+    --mango: #ffc436;
+    --mint: #52c7b8;
+
+    --border-ink: #5d3760;
+    --shadow-ink: #070208;
+    --soft-line: rgba(255, 246, 234, 0.14);
+    --input-bg: #1c0e1e;
+    --success-bg: #132e22;
+    --success-ink: #6ee7b7;
+    --error-bg: #3b121b;
+    --error-ink: #fda4af;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
     -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
 }
 
@@ -46,165 +104,228 @@ body {
     justify-content: center;
     align-items: center;
     position: relative;
-    background-color: #05080f;
-    min-height: 100vh;
-    padding: 20px;
+    color: var(--ink);
+    min-height: 100dvh;
+    padding: 20px 16px;
+    background-color: var(--bg-cream);
+    background-image:
+        radial-gradient(circle at 12% 14%, var(--glow-sun) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, var(--glow-guava) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, var(--glow-mint) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
+/* Subtle organic paper grain overlay */
 body::after {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -2;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-
-@media (min-width: 769px) {
-    body::after {
-        background-image: url("bg-desktop.jpg");
-    }
-}
-
-@media (max-width: 768px) {
-    body::after {
-        background-image: url("bg-mobile.jpg");
-    }
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(5, 8, 15, 0.65);
-    z-index: -1;
-}
-
 
 @keyframes cardFadeIn {
-    0% {
+    from {
         opacity: 0;
-        transform: translateY(25px) scale(0.96);
+        transform: translateY(16px);
     }
-    100% {
+    to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
 @keyframes inputPop {
     0% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+    50% { transform: scale(1.1); }
     100% { transform: scale(1); }
 }
 
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-8px); }
-    40%, 80% { transform: translateX(8px); }
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
 }
 
 @keyframes messageFadeIn {
-    0% { opacity: 0; transform: translateY(-6px); }
-    100% { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
+/* --- Main OTP Card --- */
 .card {
     position: relative;
     z-index: 2;
-    width: min(100%, 430px);
-    padding: 34px 28px;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 28px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    width: min(100%, 440px);
+    padding: 22px 26px 28px;
+    background: var(--surface);
+    border: 2.5px solid var(--border-ink);
+    border-radius: 30px;
+    box-shadow: 8px 8px 0 var(--shadow-ink);
     text-align: center;
-    overflow: hidden;
-
-
-    animation: cardFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: cardFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Top Bar inside Card */
 .top-bar {
     display: flex;
-    justify-content: flex-end;
-    margin-bottom: 12px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+    border-bottom: 2px dashed var(--soft-line);
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.otp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: var(--berry);
+    color: #ffffff;
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
+}
+
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
 
 .language-select {
-    padding: 5px 10px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
+    height: 38px;
+    padding: 0 11px;
+    border-radius: 12px;
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    background: var(--bg-cream);
+    color: var(--ink);
     outline: none;
     cursor: pointer;
-    font-size: 12px;
-    backdrop-filter: blur(10px);
-    transition: all 0.2s ease;
-}
-
-.language-select:hover {
-    background: rgba(255, 255, 255, 0.15);
+    font-size: 12.5px;
+    font-weight: 700;
 }
 
 .language-select option {
-    background: #111827;
-    color: white;
+    background: var(--surface);
+    color: var(--ink);
 }
 
+/* Brand Logo Stamp */
 .logo {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    padding: 5px;
-    background: white;
+    width: 78px;
+    height: 78px;
+    border-radius: 22px;
+    padding: 4px;
+    background: #ffffff;
+    border: 2.5px solid var(--border-ink);
+    box-shadow: 4px 4px 0 var(--mango);
     margin: 0 auto 16px auto;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     object-fit: cover;
     display: block;
-    transition: transform 0.3s ease;
+    transform: rotate(-3deg);
+    transition: transform 0.2s ease;
 }
 
 .logo:hover {
-    transform: scale(1.05) rotate(3deg);
+    transform: rotate(0deg) scale(1.04);
 }
 
 h1 {
-    color: white;
-    font-size: 26px;
-    font-weight: 600;
-    margin-bottom: 8px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    color: var(--ink);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    line-height: 1.2;
 }
 
-p {
-    color: #94A3B8;
-    margin-bottom: 20px;
-    line-height: 1.5;
+.otp-desc {
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.55;
     font-size: 13.5px;
-}
-
-.email {
-    color: #60A5FA;
-    font-size: 13px;
     font-weight: 500;
-    margin-bottom: 18px;
-    word-break: break-word;
+    padding: 0 4px;
 }
 
+/* Email Target Pill */
+.email {
+    display: inline-block;
+    max-width: 100%;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--bg-sand);
+    border: 1.5px solid var(--border-ink);
+    color: var(--acai);
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 22px;
+    word-break: break-all;
+}
+
+.email:empty {
+    display: none;
+}
+
+[data-theme="dark"] .email {
+    color: var(--mango);
+}
+
+/* --- 6-Digit Tactile OTP Key Grid --- */
 .otp-boxes {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 9px;
     margin-bottom: 22px;
     width: 100%;
 }
@@ -214,190 +335,315 @@ p {
 }
 
 .otp {
-    flex: 1;
-    max-width: 48px;
-    min-width: 36px;
-    height: 52px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+    height: 54px;
+    border: 2px solid var(--border-ink);
     outline: none;
     border-radius: 14px;
-    background: #1E293B;
-    color: white;
-    font-size: 22px;
+    background: var(--input-bg);
+    color: var(--ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 23px;
     text-align: center;
-    font-weight: 600;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    font-weight: 800;
+    box-shadow: 0 4px 0 var(--shadow-ink);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
 }
 
 .otp:focus {
-    box-shadow: 0 0 18px rgba(37, 99, 235, .4);
-    border-color: #3B82F6;
-    background: #0F172A;
-    transform: scale(1.04);
+    background: var(--surface);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--mango);
 }
 
 .otp.pop {
     animation: inputPop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-button {
+/* --- Primary 3D Verify Button --- */
+.verify-btn {
     width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #3B82F6, #2563EB);
-    color: white;
-    font-size: 15px;
-    font-weight: 600;
+    padding: 9px 10px 9px 20px;
+    border: 2.5px solid var(--border-ink);
+    border-radius: 17px;
+    background: var(--mango);
+    color: #220d20;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 0 var(--shadow-ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.verify-btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.verify-btn-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--acai);
+    color: #ffffff;
+    border: 2px solid var(--border-ink);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    font-size: 14px;
+    transition: transform 0.2s ease;
 }
 
-button:hover {
+.verify-btn:hover:not(:disabled) {
+    background: #ffca3a;
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(37, 99, 235, .4);
+    box-shadow: 0 7px 0 var(--shadow-ink);
 }
 
-button:active {
-    transform: translateY(0);
+.verify-btn:hover:not(:disabled) .verify-btn-badge {
+    transform: scale(1.06) rotate(-6deg);
 }
 
-button:disabled {
+.verify-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+.verify-btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--shadow-ink);
+}
+
+/* --- Status & Loading Messages --- */
+.loading {
+    display: none;
+    margin-top: 16px;
+    color: var(--acai);
+    font-size: 13.5px;
+    font-weight: 700;
+    animation: messageFadeIn 0.25s ease-out forwards;
+}
+
+[data-theme="dark"] .loading {
+    color: var(--mango);
 }
 
 #message {
-    margin-top: 16px;
-    font-size: 13.5px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
     min-height: 20px;
-    transition: all 0.3s ease;
 }
 
 #message.success, #message.error {
-    animation: messageFadeIn 0.3s ease-out forwards;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border-ink);
+    animation: messageFadeIn 0.25s ease-out forwards;
 }
 
-.success { color: #22C55E; }
-.error { color: #EF4444; }
+.success {
+    background: var(--success-bg);
+    color: var(--success-ink);
+}
 
+.error {
+    background: var(--error-bg);
+    color: var(--error-ink);
+}
+
+/* --- Resend Countdown Area --- */
 .resend {
-    margin-top: 18px;
-    color: #94A3B8;
-    font-size: 13.5px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--soft-line);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--bg-sand);
+    border: 1.5px solid var(--border-ink);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.timer-pill #timer {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    color: var(--berry);
 }
 
 .resend a {
-    color: #60A5FA;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    color: var(--ink);
     text-decoration: none;
     pointer-events: none;
-    opacity: .5;
-    font-weight: 500;
-    transition: all 0.2s ease;
+    opacity: 0.45;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease, background 0.15s ease;
 }
 
 .resend a.active {
     pointer-events: auto;
     opacity: 1;
+    background: var(--bg-sand);
+    box-shadow: 0 3px 0 var(--shadow-ink);
 }
 
 .resend a.active:hover {
-    text-decoration: underline;
+    background: var(--acai);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
 }
 
-.loading {
-    display: none;
-    margin-top: 16px;
-    color: #CBD5E1;
-    font-size: 13.5px;
-    animation: messageFadeIn 0.3s ease-out forwards;
+.resend a.active:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
 }
 
-
-@media (max-width: 768px) {
+/* --- Mobile Responsive --- */
+@media (max-width: 480px) {
     body {
-        padding: 16px !important;
-        align-items: flex-start !important;
+        padding: 16px 12px;
     }
 
     .card {
-        width: 100% !important;
-        max-width: 420px !important;
-        margin: 40px auto 18px !important;
-        padding: 24px 18px !important;
-        border-radius: 22px !important;
+        padding: 18px 16px 24px;
+        border-radius: 24px;
+        box-shadow: 5px 5px 0 var(--shadow-ink);
+    }
+
+    .otp-pill {
+        font-size: 10px;
+        padding: 5px 9px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .language-select {
+        height: 36px;
+        padding: 0 9px;
+        font-size: 11.5px;
+        border-radius: 11px;
     }
 
     .logo {
-        width: 66px !important;
-        height: 66px !important;
-        padding: 4px !important;
-        margin-bottom: 12px !important;
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+        margin-bottom: 14px;
     }
 
     h1 {
-        font-size: 22px !important;
-        margin-bottom: 6px !important;
+        font-size: 24px;
     }
 
-    p {
-        font-size: 12.5px !important;
-        margin-bottom: 18px !important;
+    .otp-desc {
+        font-size: 12.5px;
+    }
+
+    .otp-boxes {
+        gap: 6px;
     }
 
     .otp {
-        width: 42px !important;
-        min-width: 36px !important;
-        height: 48px !important;
-        font-size: 20px !important;
-        border-radius: 12px !important;
+        height: 48px;
+        font-size: 20px;
+        border-radius: 12px;
     }
 
-    button {
-        height: 48px !important;
-        font-size: 14.5px !important;
-        border-radius: 12px !important;
+    .verify-btn {
+        font-size: 15px;
+        padding: 8px 9px 8px 18px;
     }
 }
 
 @media (max-width: 360px) {
+    .otp-pill {
+        display: none;
+    }
+
     .card {
-        padding: 20px 14px !important;
+        padding: 16px 14px 20px;
+    }
+
+    .otp-boxes {
+        gap: 5px;
     }
 
     .otp {
-        width: 36px !important;
-        min-width: 32px !important;
-        height: 44px !important;
-        font-size: 18px !important;
+        height: 44px;
+        font-size: 18px;
+        border-radius: 10px;
     }
 }
 </style>
 </head>
 
-<body>
+<body data-theme="light">
 
 <div class="card">
 
-  
   <div class="top-bar">
-    <select class="language-select" onchange="changeLanguage(this.value)">
-      <option value="en">English</option>
-      <option value="mm">မြန်မာ</option>
-    </select>
+    <div class="top-left">
+      <a href="register.html" class="icon-btn" title="Back">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <span class="otp-pill">
+        <i class="fa-solid fa-shield-halved"></i> Code Check
+      </span>
+    </div>
+
+    <div class="top-controls">
+      <button type="button" class="icon-btn" id="theme-toggle" title="Toggle Theme">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+
+      <select class="language-select" onchange="changeLanguage(this.value)">
+        <option value="en">EN</option>
+        <option value="mm">မြန်မာ</option>
+      </select>
+    </div>
   </div>
 
   <img src="logo.jpg" class="logo" alt="Acai Shop">
 
   <h1 data-lang="verifyOtpTitle">Verify OTP</h1>
 
-  <p data-lang="otpDesc">Enter the 6-digit verification code sent to your email.</p>
+  <p class="otp-desc" data-lang="otpDesc">Enter the 6-digit verification code sent to your email.</p>
 
   <div class="email" id="emailText"></div>
 
@@ -410,27 +656,62 @@ button:disabled {
     <input class="otp" maxlength="1" inputmode="numeric" pattern="[0-9]*">
   </div>
 
-  <button id="verifyBtn">
-    <i class="fa-solid fa-check"></i> 
-    <span data-lang="btnVerify">Verify</span>
+  <button type="button" id="verifyBtn" class="verify-btn">
+    <span class="verify-btn-text">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span data-lang="btnVerify">Verify</span>
+    </span>
+    <span class="verify-btn-badge">
+      <i class="fa-solid fa-check"></i>
+    </span>
   </button>
 
   <div class="loading" id="loading">
-    <i class="fa-solid fa-circle-notch fa-spin"></i> 
+    <i class="fa-solid fa-circle-notch fa-spin"></i>
     <span data-lang="verifying">Verifying...</span>
   </div>
 
   <div id="message"></div>
 
   <div class="resend">
-    <span data-lang="resendText">Resend OTP in</span> <span id="timer">60</span>s
-    <br><br>
-    <a href="#" id="resendLink" data-lang="resendLink">Resend OTP</a>
+    <div class="timer-pill">
+      <i class="fa-regular fa-clock"></i>
+      <span data-lang="resendText">Resend OTP in</span>
+      <span><span id="timer">60</span>s</span>
+    </div>
+    <a href="#" id="resendLink">
+      <i class="fa-solid fa-rotate-right"></i>
+      <span data-lang="resendLink">Resend OTP</span>
+    </a>
   </div>
 
 </div>
 
 <script>
+/* --- Dark/Light Mode Toggle Logic --- */
+const themeToggleBtn = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const currentTheme = localStorage.getItem("theme") || "light";
+
+document.body.setAttribute("data-theme", currentTheme);
+updateThemeIcon(currentTheme);
+
+themeToggleBtn.addEventListener("click", () => {
+  let theme = document.body.getAttribute("data-theme");
+  let newTheme = theme === "dark" ? "light" : "dark";
+
+  document.body.setAttribute("data-theme", newTheme);
+  localStorage.setItem("theme", newTheme);
+  updateThemeIcon(newTheme);
+});
+
+function updateThemeIcon(theme) {
+  if (theme === "dark") {
+    themeIcon.className = "fa-solid fa-sun";
+  } else {
+    themeIcon.className = "fa-solid fa-moon";
+  }
+}
 
 if (typeof translations !== 'undefined') {
   translations.en.verifyOtpTitle = "Verify OTP";
@@ -458,7 +739,6 @@ if (typeof translations !== 'undefined') {
   translations.mm.wrongOtp = "OTP မမှန်ကန်ပါ။";
 }
 
-
 const params = new URLSearchParams(location.search);
 const email = params.get("email");
 const password = params.get("password");
@@ -472,20 +752,17 @@ if (inputs.length > 0) {
   inputs[0].focus();
 }
 
-
 function triggerShake() {
   otpContainer.classList.remove("shake");
-  void otpContainer.offsetWidth; // Force Reflow
+  void otpContainer.offsetWidth;
   otpContainer.classList.add("shake");
 }
 
-
 inputs.forEach((input, index) => {
-  input.addEventListener("input", (e) => {
+  input.addEventListener("input", () => {
     input.value = input.value.replace(/\D/g, "");
 
     if (input.value) {
-    
       input.classList.remove("pop");
       void input.offsetWidth;
       input.classList.add("pop");
@@ -499,6 +776,8 @@ inputs.forEach((input, index) => {
   input.addEventListener("keydown", (e) => {
     if (e.key === "Backspace" && !input.value && index > 0) {
       inputs[index - 1].focus();
+    } else if (e.key === "Enter") {
+      document.getElementById("verifyBtn").click();
     }
   });
 });
@@ -535,7 +814,6 @@ const interval = setInterval(() => {
   }
 }, 1000);
 
-
 resend.addEventListener("click", async function(e) {
   e.preventDefault();
   const lang = localStorage.getItem("language") || "en";
@@ -563,7 +841,6 @@ resend.addEventListener("click", async function(e) {
     show(t.serverConnError || "Cannot connect to server.", "error");
   }
 });
-
 
 document.getElementById("verifyBtn").addEventListener("click", async () => {
   const lang = localStorage.getItem("language") || "en";
@@ -623,7 +900,6 @@ function show(text, type) {
   m.innerText = text;
   m.className = type;
 }
-
 
 document.addEventListener("DOMContentLoaded", () => {
   const savedLang = localStorage.getItem("language") || "en";

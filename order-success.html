@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="./logo.ico?v=2" type="image/x-icon">
 <title>Order Successful | Acai Shop</title>
 
 <!-- Google tag (gtag.js) -->
@@ -15,202 +16,460 @@
   gtag('config', 'G-F00XQ96WFJ');
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
+/* --- Calm Sun-Washed Summer Theme (Light Default) --- */
+:root {
+    --bg-cream: #fff8ee;
+    --bg-sand: #f7ead8;
+    --surface: #ffffff;
+    --ink: #220d20;
+    --muted: #6e546b;
+
+    /* Calm Static Summer Background Glows */
+    --bg-top: #fffaf3;
+    --bg-bottom: #fdecd7;
+    --glow-sun: rgba(255, 190, 78, 0.32);
+    --glow-guava: rgba(255, 138, 168, 0.21);
+    --glow-mint: rgba(82, 202, 186, 0.16);
+
+    /* Tropical Açaí Palette */
+    --acai: #4e154c;
+    --berry: #e1416f;
+    --mango: #ffb703;
+    --mint: #2a9d8f;
+    --peach: #ffebd2;
+
+    --border-ink: #220d20;
+    --shadow-ink: #220d20;
+    --soft-line: rgba(34, 13, 32, 0.14);
+}
+
+/* --- Calm Summer Night Theme (Dark Mode) --- */
+[data-theme="dark"] {
+    --bg-cream: #140915;
+    --bg-sand: #1f1021;
+    --surface: #261428;
+    --ink: #fff6ea;
+    --muted: #c2a7bf;
+
+    --bg-top: #150916;
+    --bg-bottom: #210e23;
+    --glow-sun: rgba(255, 184, 54, 0.13);
+    --glow-guava: rgba(235, 86, 135, 0.15);
+    --glow-mint: rgba(82, 199, 184, 0.09);
+
+    --acai: #7a2475;
+    --berry: #ff5d8f;
+    --mango: #ffc436;
+    --mint: #52c7b8;
+    --peach: #331934;
+
+    --border-ink: #5d3760;
+    --shadow-ink: #070208;
+    --soft-line: rgba(255, 246, 234, 0.14);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
 }
 
 body {
-    background-color: #05080f;
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px 20px;
+    padding: 22px 16px;
     position: relative;
-    color: white;
+    color: var(--ink);
+    background-color: var(--bg-cream);
+    background-image:
+        radial-gradient(circle at 12% 14%, var(--glow-sun) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, var(--glow-guava) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, var(--glow-mint) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
-
+/* Subtle organic paper grain overlay */
 body::after {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -2;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-
-@media (min-width: 769px) {
-    body::after {
-        background-image: url("bg-desktop.jpg");
+@keyframes cardPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }
 
-@media (max-width: 768px) {
-    body::after {
-        background-image: url("bg-mobile.jpg");
+@keyframes stampBounce {
+    0% {
+        opacity: 0;
+        transform: scale(0.6) rotate(-14deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.06) rotate(-2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-4deg);
     }
 }
 
-
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(5, 8, 15, 0.65);
-    z-index: -1;
-}
-
+/* --- Main Order Confirmation Card --- */
 .card {
-    max-width: 480px;
+    max-width: 460px;
     width: 100%;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 28px;
-    padding: 40px 30px;
+    background: var(--surface);
+    border: 2.5px solid var(--border-ink);
+    border-radius: 30px;
+    padding: 22px 26px 30px;
     text-align: center;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    box-shadow: 8px 8px 0 var(--shadow-ink);
     position: relative;
     z-index: 2;
+    animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.icon {
-    width: 85px;
-    height: 85px;
-    margin: 0 auto 24px;
-    border-radius: 50%;
-    background: #16A34A;
+/* Top Bar inside Card */
+.card-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 2px dashed var(--soft-line);
+}
+
+.order-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 38px;
-    color: white;
-    box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+    border-radius: 12px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
+}
+
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+/* --- 3D Tactile Success Stamp --- */
+.icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 20px;
+    border-radius: 24px;
+    background: var(--mint);
+    border: 2.5px solid var(--border-ink);
+    box-shadow: 5px 5px 0 var(--shadow-ink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    color: #ffffff;
+    transform: rotate(-4deg);
+    animation: stampBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
 }
 
 h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 12px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.2;
 }
 
-p {
-    color: #CBD5E1;
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: 30px;
+.success-note {
+    background: var(--peach);
+    border: 2px dashed var(--border-ink);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.65;
 }
 
+.success-note b {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    color: var(--acai);
+}
+
+[data-theme="dark"] .success-note b {
+    color: var(--mango);
+}
+
+/* --- 3D Tactile Split Action Buttons --- */
 .buttons {
-    display: grid;
-    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
 }
 
 .btn {
-    padding: 14px 20px;
-    border: none;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: 600;
+    width: 100%;
+    padding: 10px 12px 10px 20px;
+    border: 2.5px solid var(--border-ink);
+    border-radius: 17px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    font-size: 15.5px;
+    font-weight: 800;
     cursor: pointer;
     text-decoration: none;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 0 var(--shadow-ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.btn-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 2px solid var(--border-ink);
+    display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 8px;
-    transition: all 0.25s ease;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
 }
 
+/* Primary: View My Orders */
 .primary {
-    background: #2563EB;
-    color: white;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    background: var(--mango);
+    color: #220d20;
 }
 
-.secondary {
-    background: rgba(30, 41, 59, 0.8);
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+.primary .btn-badge {
+    background: var(--acai);
+    color: #ffffff;
 }
 
 .primary:hover {
-    background: #1D4ED8;
+    background: #ffca3a;
     transform: translateY(-2px);
-    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 7px 0 var(--shadow-ink);
+}
+
+/* Secondary: Continue Shopping */
+.secondary {
+    background: var(--bg-sand);
+    color: var(--ink);
+}
+
+.secondary .btn-badge {
+    background: var(--berry);
+    color: #ffffff;
 }
 
 .secondary:hover {
-    background: rgba(51, 65, 85, 0.9);
+    background: var(--bg-cream);
     transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--shadow-ink);
 }
 
-@media (max-width: 600px) {
+.btn:hover .btn-badge {
+    transform: translateX(3px) rotate(-8deg);
+}
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+
     .card {
-        padding: 32px 22px;
+        padding: 18px 18px 24px;
+        border-radius: 24px;
+        box-shadow: 5px 5px 0 var(--shadow-ink);
+    }
+
+    .order-pill {
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .icon {
+        width: 74px;
+        height: 74px;
+        border-radius: 20px;
+        font-size: 32px;
+        margin-bottom: 16px;
     }
 
     h1 {
-        font-size: 24px;
+        font-size: 25px;
     }
 
-    p {
-        font-size: 14px;
+    .success-note {
+        font-size: 13.5px;
+        padding: 12px 14px;
+    }
+
+    .btn {
+        font-size: 14.5px;
+        padding: 9px 10px 9px 18px;
     }
 }
 </style>
 </head>
 
-<body>
+<body data-theme="light">
 
 <div class="card">
 
-<div class="icon">
-  <i class="fa-solid fa-check"></i>
+  <div class="card-top-bar">
+    <span class="order-pill">
+      <i class="fa-solid fa-receipt"></i> Order Confirmed
+    </span>
+
+    <button type="button" class="icon-btn" id="theme-toggle" title="Toggle Theme">
+      <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </button>
+  </div>
+
+  <div class="icon">
+    <i class="fa-solid fa-check"></i>
+  </div>
+
+  <h1>Order Successful!</h1>
+
+  <p class="success-note">
+    Thank you for shopping with <b>Acai Shop</b>.<br>
+    Your order has been received successfully and we will process it soon.
+  </p>
+
+  <div class="buttons">
+    <a href="my-orders.html" class="btn primary">
+      <span class="btn-label">
+        <i class="fa-solid fa-box"></i>
+        <span>View My Orders</span>
+      </span>
+      <span class="btn-badge">
+        <i class="fa-solid fa-arrow-right"></i>
+      </span>
+    </a>
+
+    <a href="index.html" class="btn secondary">
+      <span class="btn-label">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Continue Shopping</span>
+      </span>
+      <span class="btn-badge">
+        <i class="fa-solid fa-store"></i>
+      </span>
+    </a>
+  </div>
+
 </div>
 
-<h1>Order Successful!</h1>
+<script>
+/* --- Theme Sync Across Pages --- */
+const themeToggleBtn = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const savedTheme = localStorage.getItem("theme") || "light";
 
-<p>
-Thank you for shopping with <b>Acai Shop</b>.<br>
-Your order has been received successfully and we will process it soon.
-</p>
+document.body.setAttribute("data-theme", savedTheme);
+updateThemeIcon(savedTheme);
 
-<div class="buttons">
+themeToggleBtn.addEventListener("click", () => {
+    const current = document.body.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.body.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    updateThemeIcon(next);
+});
 
-<a href="my-orders.html" class="btn primary">
-  <i class="fa-solid fa-box"></i> View My Orders
-</a>
-
-<a href="index.html" class="btn secondary">
-  <i class="fa-solid fa-bag-shopping"></i> Continue Shopping
-</a>
-
-</div>
-
-</div>
+function updateThemeIcon(theme) {
+    themeIcon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+}
+</script>
 
 </body>
 </html>

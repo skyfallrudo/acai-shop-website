@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="./logo.ico?v=2" type="image/x-icon">
 <title>My Profile | Acai Shop</title>
 
 <!-- Google tag (gtag.js) -->
@@ -15,20 +16,85 @@
   gtag('config', 'G-F00XQ96WFJ');
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
+/* --- Calm Sun-Washed Summer Theme (Light Default) --- */
+:root {
+    --bg-cream: #fff8ee;
+    --bg-sand: #f7ead8;
+    --surface: #ffffff;
+    --ink: #220d20;
+    --muted: #6e546b;
+
+    /* Calm Static Summer Background Glows */
+    --bg-top: #fffaf3;
+    --bg-bottom: #fdecd7;
+    --glow-sun: rgba(255, 190, 78, 0.32);
+    --glow-guava: rgba(255, 138, 168, 0.21);
+    --glow-mint: rgba(82, 202, 186, 0.16);
+
+    /* Tropical Açaí Palette */
+    --acai: #4e154c;
+    --berry: #e1416f;
+    --mango: #ffb703;
+    --mint: #2a9d8f;
+
+    --border-ink: #220d20;
+    --shadow-ink: #220d20;
+    --soft-line: rgba(34, 13, 32, 0.14);
+    --input-bg: #fffaf2;
+    --disabled-bg: #f1e6d8;
+    --success-bg: #dcfce7;
+    --success-ink: #14532d;
+    --error-bg: #fee2e2;
+    --error-ink: #991b1b;
+}
+
+/* --- Calm Summer Night Theme (Dark Mode) --- */
+[data-theme="dark"] {
+    --bg-cream: #140915;
+    --bg-sand: #1f1021;
+    --surface: #261428;
+    --ink: #fff6ea;
+    --muted: #c2a7bf;
+
+    --bg-top: #150916;
+    --bg-bottom: #210e23;
+    --glow-sun: rgba(255, 184, 54, 0.13);
+    --glow-guava: rgba(235, 86, 135, 0.15);
+    --glow-mint: rgba(82, 199, 184, 0.09);
+
+    --acai: #7a2475;
+    --berry: #ff5d8f;
+    --mango: #ffc436;
+    --mint: #52c7b8;
+
+    --border-ink: #5d3760;
+    --shadow-ink: #070208;
+    --soft-line: rgba(255, 246, 234, 0.14);
+    --input-bg: #1c0e1e;
+    --disabled-bg: #190c1b;
+    --success-bg: #132e22;
+    --success-ink: #6ee7b7;
+    --error-bg: #3b121b;
+    --error-ink: #fda4af;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
 }
 
@@ -37,95 +103,180 @@ body {
     justify-content: center;
     align-items: center;
     position: relative;
-    background-color: #05080f;
-    min-height: 100vh;
-    padding: 20px;
+    color: var(--ink);
+    min-height: 100dvh;
+    padding: 22px 16px;
+    background-color: var(--bg-cream);
+    background-image:
+        radial-gradient(circle at 12% 14%, var(--glow-sun) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, var(--glow-guava) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, var(--glow-mint) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
+/* Subtle organic paper grain overlay */
 body::after {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -2;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-
-@media (min-width: 769px) {
-    body::after {
-        background-image: url("bg-desktop.jpg");
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@media (max-width: 768px) {
-    body::after {
-        background-image: url("bg-mobile.jpg");
-    }
-}
-
-
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(5, 8, 15, 0.65);
-    z-index: -1;
-}
-
+/* --- Main Profile Card --- */
 .card {
     position: relative;
     z-index: 2;
-    width: min(100%, 460px);
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 28px;
-    padding: 30px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    width: min(100%, 480px);
+    background: var(--surface);
+    border: 2.5px solid var(--border-ink);
+    border-radius: 30px;
+    padding: 22px 26px 28px;
+    box-shadow: 8px 8px 0 var(--shadow-ink);
+    animation: cardFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Top Bar inside Card */
+.card-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+    border-bottom: 2px dashed var(--soft-line);
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.member-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: var(--mango);
+    color: #220d20;
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-ink);
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--mango);
+    color: #220d20;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--shadow-ink);
+}
+
+.icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+/* Brand Logo & Heading */
 .top {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .logo {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
-    background: white;
-    padding: 6px;
-    margin: 0 auto 12px auto;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-radius: 22px;
+    background: #ffffff;
+    padding: 4px;
+    border: 2.5px solid var(--border-ink);
+    box-shadow: 4px 4px 0 var(--acai);
+    margin: 0 auto 14px auto;
     object-fit: cover;
     display: block;
+    transform: rotate(-3deg);
+    transition: transform 0.2s ease;
+}
+
+.logo:hover {
+    transform: rotate(0deg) scale(1.04);
 }
 
 h1 {
-    color: white;
-    font-size: 28px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
+    color: var(--ink);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
 }
 
 .sub {
-    color: #94A3B8;
-    font-size: 14px;
-    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-top: 5px;
 }
 
+/* --- Tactile Form Fields --- */
 label {
-    display: block;
-    color: #CBD5E1;
-    margin: 16px 0 8px;
-    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink);
+    margin: 16px 0 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.locked-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-sand);
+    border: 1.5px solid var(--border-ink);
+    color: var(--muted);
 }
 
 .input-box {
@@ -137,149 +288,310 @@ label {
     left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #64748B;
+    color: var(--berry);
+    font-size: 15px;
+    pointer-events: none;
 }
 
 .input-box i.textarea-icon {
-    top: 18px;
+    top: 17px;
     transform: none;
 }
 
 input, textarea {
     width: 100%;
-    padding: 14px 14px 14px 44px;
-    background: #1E293B;
-    border: 1px solid transparent;
+    padding: 13px 14px 13px 44px;
+    background: var(--input-bg);
+    border: 2px solid var(--border-ink);
     border-radius: 14px;
-    color: white;
+    color: var(--ink);
     outline: none;
-    font-size: 15px;
-    transition: .25s;
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow: 0 3px 0 var(--shadow-ink);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
 }
 
 textarea {
-    padding-top: 14px;
-    resize: none;
-    height: 90px;
+    padding-top: 13px;
+    resize: vertical;
+    min-height: 92px;
+    line-height: 1.55;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+    font-weight: 500;
 }
 
 input:focus,
 textarea:focus {
-    border-color: #3B82F6;
-    box-shadow: 0 0 16px rgba(59, 130, 246, .25);
+    background: var(--surface);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 var(--mango);
 }
 
 input[disabled] {
-    opacity: .75;
+    background: var(--disabled-bg);
+    color: var(--muted);
+    box-shadow: none;
     cursor: not-allowed;
 }
 
+/* --- 3D Tactile Action Buttons --- */
 .actions {
-    display: flex;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 12px;
     margin-top: 26px;
 }
 
-button {
-    flex: 1;
-    padding: 14px;
-    border: none;
-    border-radius: 14px;
+.action-btn {
+    padding: 11px 16px;
+    border: 2.5px solid var(--border-ink);
+    border-radius: 16px;
+    font-family: 'Bricolage Grotesque', 'Noto Sans Myanmar', sans-serif;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 800;
     cursor: pointer;
-    transition: .25s;
+    box-shadow: 0 5px 0 var(--shadow-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, opacity 0.15s ease;
 }
 
 .save {
-    background: linear-gradient(135deg, #3B82F6, #2563EB);
-    color: white;
+    background: var(--mango);
+    color: #220d20;
+    justify-content: space-between;
+    padding: 9px 10px 9px 18px;
+}
+
+.save-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.save-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--acai);
+    color: #ffffff;
+    border: 2px solid var(--border-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: transform 0.2s ease;
+}
+
+.save:hover:not(:disabled) {
+    background: #ffca3a;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--shadow-ink);
+}
+
+.save:hover:not(:disabled) .save-badge {
+    transform: scale(1.06) rotate(-6deg);
 }
 
 .back {
-    background: #334155;
-    color: white;
+    background: var(--bg-sand);
+    color: var(--ink);
 }
 
-button:hover {
+.back:hover {
+    background: var(--bg-cream);
     transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--shadow-ink);
 }
 
+.action-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--shadow-ink);
+}
+
+.action-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* --- High-Contrast Status Message --- */
 #msg {
     margin-top: 18px;
     text-align: center;
-    font-size: 14px;
-    min-height: 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
-.success { color: #22C55E; }
-.error { color: #EF4444; }
+#msg:empty {
+    display: none;
+}
 
-@media(max-width: 430px) {
+#msg.success,
+#msg.error {
+    padding: 10px 14px;
+    border-radius: 13px;
+    border: 2px solid var(--border-ink);
+}
+
+.success {
+    background: var(--success-bg);
+    color: var(--success-ink);
+}
+
+.error {
+    background: var(--error-bg);
+    color: var(--error-ink);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+
     .card {
-        padding: 24px 18px;
+        padding: 18px 18px 24px;
+        border-radius: 24px;
+        box-shadow: 5px 5px 0 var(--shadow-ink);
+    }
+
+    .member-pill {
+        font-size: 10px;
+        padding: 5px 9px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 13px;
+    }
+
+    .logo {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 25px;
     }
 
     .actions {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 }
 </style>
 </head>
 
-<body>
+<body data-theme="light">
 
 <div class="card">
 
-<div class="top">
-  <img src="logo.jpg" class="logo" alt="Acai Shop">
-  <h1>My Profile</h1>
-  <div class="sub">Manage your account information</div>
-</div>
+  <div class="card-top-bar">
+    <div class="top-left">
+      <a href="index.html" class="icon-btn" title="Home">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <span class="member-pill">
+        <i class="fa-solid fa-id-card"></i> Member Card
+      </span>
+    </div>
 
-<label>Username</label>
-<div class="input-box">
-  <i class="fa-solid fa-user"></i>
-  <input id="username" placeholder="Username">
-</div>
+    <button type="button" class="icon-btn" id="theme-toggle" title="Toggle Theme">
+      <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </button>
+  </div>
 
-<label>Email</label>
-<div class="input-box">
-  <i class="fa-solid fa-envelope"></i>
-  <input id="email" disabled>
-</div>
+  <div class="top">
+    <img src="logo.jpg" class="logo" alt="Acai Shop">
+    <h1>My Profile</h1>
+    <div class="sub">Manage your account information</div>
+  </div>
 
-<label>Phone</label>
-<div class="input-box">
-  <i class="fa-solid fa-phone"></i>
-  <input id="phone" placeholder="09xxxxxxxxx">
-</div>
+  <label for="username">Username</label>
+  <div class="input-box">
+    <i class="fa-solid fa-user"></i>
+    <input id="username" placeholder="Username">
+  </div>
 
-<label>Address</label>
-<div class="input-box">
-  <i class="fa-solid fa-location-dot textarea-icon"></i>
-  <textarea id="address" placeholder="Your address"></textarea>
-</div>
+  <label for="email">
+    <span>Email</span>
+    <span class="locked-tag"><i class="fa-solid fa-lock"></i> Locked</span>
+  </label>
+  <div class="input-box">
+    <i class="fa-solid fa-envelope"></i>
+    <input id="email" disabled>
+  </div>
 
-<div class="actions">
-  <button class="save" onclick="saveProfile()">
-    <i class="fa-solid fa-floppy-disk"></i> Save
-  </button>
+  <label for="phone">Phone</label>
+  <div class="input-box">
+    <i class="fa-solid fa-phone"></i>
+    <input id="phone" placeholder="09xxxxxxxxx">
+  </div>
 
-  <button class="back" onclick="location.href='index.html'">
-    <i class="fa-solid fa-arrow-left"></i> Back
-  </button>
-</div>
+  <label for="address">Address</label>
+  <div class="input-box">
+    <i class="fa-solid fa-location-dot textarea-icon"></i>
+    <textarea id="address" placeholder="Your address"></textarea>
+  </div>
 
-<div id="msg"></div>
+  <div class="actions">
+    <button type="button" id="saveBtn" class="action-btn save" onclick="saveProfile()">
+      <span class="save-label">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>Save</span>
+      </span>
+      <span class="save-badge">
+        <i class="fa-solid fa-check"></i>
+      </span>
+    </button>
+
+    <button type="button" class="action-btn back" onclick="location.href='index.html'">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Back</span>
+    </button>
+  </div>
+
+  <div id="msg"></div>
 
 </div>
 
 <script>
+/* --- Theme Sync Across Pages --- */
+const themeToggleBtn = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const savedTheme = localStorage.getItem("theme") || "light";
+
+document.body.setAttribute("data-theme", savedTheme);
+updateThemeIcon(savedTheme);
+
+themeToggleBtn.addEventListener("click", () => {
+    const current = document.body.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.body.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    updateThemeIcon(next);
+});
+
+function updateThemeIcon(theme) {
+    themeIcon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+}
+
+/* --- Profile Fetch & Update Logic --- */
 const usernameInput = document.getElementById("username");
 const emailInput = document.getElementById("email");
 const phoneInput = document.getElementById("phone");
 const addressInput = document.getElementById("address");
+const saveBtn = document.getElementById("saveBtn");
 const msg = document.getElementById("msg");
 
 async function loadProfile() {
@@ -305,6 +617,8 @@ async function loadProfile() {
 }
 
 async function saveProfile() {
+  if (saveBtn) saveBtn.disabled = true;
+
   try {
     const res = await fetch("/profile", {
       method: "PUT",
@@ -325,6 +639,8 @@ async function saveProfile() {
     msg.innerText = "Update failed";
     msg.className = "error";
     console.error(err);
+  } finally {
+    if (saveBtn) saveBtn.disabled = false;
   }
 }
 
