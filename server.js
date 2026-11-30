@@ -3466,6 +3466,16 @@ app.get('/bank/card', (req, res) => {
     const rootPath = path.join(__dirname, 'bank-card.html');
     res.sendFile(fs.existsSync(publicPath) ? publicPath : rootPath);
 });
+const betRouter = require('./bet');
+app.use('/api/bet', betRouter);
+
+app.get('/bet', (req, res) => {
+  res.sendFile(path.join(__dirname, 'bet.html'));
+});
+
+app.get('/betadmin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'betadmin.html'));
+});
 app.listen(
   PORT,
   () => { 

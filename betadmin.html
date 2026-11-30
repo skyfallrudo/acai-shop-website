@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gems Mines - Admin Panel</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #0c1118; color: #e6edf3; margin: 0; padding: 16px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { color: #58a6ff; margin-bottom: 14px; font-size: 22px; }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    button {
+      background: #238636; color: #fff; border: none;
+      padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;
+    }
+    button.blue { background: #1f6feb; }
+    button.red { background: #da3633; }
+    button.gray { background: #30363d; }
+    button.gold { background: #9e6a03; }
+
+    .user-card {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .user-top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px; border-bottom: 1px solid #21262d; padding-bottom: 8px;
+    }
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+    .badge.playing { background: #9e6a03; color: #fff; }
+    .badge.idle { background: #21262d; color: #8b949e; }
+    .rig-badge { background: #892121; color: #ffd7d7; padding: 3px 8px; border-radius: 6px; font-size: 12px; }
+    .rig-badge.fair { background: #1a472a; color: #a7f3d0; }
+    .section-label { font-size: 12px; color: #8b949e; margin-bottom: 6px; font-weight: 600; }
+
+    details {
+      margin-top: 12px;
+      background: #131922;
+      border: 1px solid #26303d;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    summary { cursor: pointer; font-weight: 700; font-size: 13px; color: #79c0ff; }
+    .mine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .mine-item {
+      background: #0d1117;
+      border: 1px solid #26303d;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mine-item label { font-size: 12px; font-weight: 700; color: #d2a8ff; }
+    .mine-item select { width: 100%; padding: 6px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛡️ Gems Mines Admin Panel (Turso + Bomb 1–20 Rules)</h1>
+
+    <div class="card" id="loginCard">
+      <div class="row">
+        <input type="password" id="adminPass" placeholder="Admin Password (Default: admin123)" />
+        <button onclick="loginAdmin()">Login</button>
+      </div>
+    </div>
+
+    <div id="dashboard" style="display:none;">
+      <div class="card">
+        <div class="section-label">➕ Player အသစ်ဖွင့်ရန်</div>
+        <div class="row">
+          <input type="text" id="newUsername" placeholder="Username" />
+          <input type="number" id="newBalance" placeholder="စတင်ငွေ (MMK)" value="10000" />
+          <button class="blue" onclick="createUser()">Create User</button>
+          <button class="gray" onclick="loadUsers()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div id="usersList"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_ADMIN = '/api/bet/admin';
+    let adminPassword = sessionStorage.getItem('mines_admin_pass') || '';
+    const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+
+    async function api(path, method = 'GET', body = null) {
+      const opts = {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': adminPassword
+        }
+      };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(API_ADMIN + path, opts);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Error');
+      return data;
+    }
+
+    async function loginAdmin() {
+      adminPassword = document.getElementById('adminPass').value;
+      try {
+        await api('/users');
+        sessionStorage.setItem('mines_admin_pass', adminPassword);
+        document.getElementById('loginCard').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        loadUsers();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function describeRig(val) {
+      if (val < 0) return '🎲 Random (သဘာဝအတိုင်း)';
+      if (val === 0) return '💣 0 လုံး (ပထမဆုံးနှိပ်တာနဲ့ ရှုံး)';
+      return `💣 Gem ${val} လုံးအောင်ပြီး ${val + 1} လုံးမြောက်မှာ ရှုံး`;
+    }
+
+    function buildClickOptions(selectedVal, includeInherit = false, maxGems = 20) {
+      let html = '';
+      if (includeInherit) {
+        html += `<option value="" ${selectedVal === undefined ? 'selected' : ''}>-- Default Rule အတိုင်း --</option>`;
+      }
+      html += `<option value="-1" ${selectedVal === -1 ? 'selected' : ''}>Random (သဘာဝအတိုင်း)</option>`;
+      html += `<option value="0" ${selectedVal === 0 ? 'selected' : ''}>0 လုံး (ပထမဆုံးနှိပ်တာနဲ့ ဗုံးပေါက်)</option>`;
+      const limit = Math.min(20, maxGems);
+      for (let i = 1; i <= limit; i++) {
+        html += `<option value="${i}" ${selectedVal === i ? 'selected' : ''}>${i} လုံးအောင်ပြီး ${i + 1} လုံးမြောက် ဗုံးပေါက်</option>`;
+      }
+      return html;
+    }
+
+    async function loadUsers() {
+      try {
+        const data = await api('/users');
+        const list = document.getElementById('usersList');
+        list.innerHTML = '';
+
+        data.users.forEach(u => {
+          const isPlaying = !!u.activeGame;
+          const mRules = u.mineRules || {};
+          const activeCustomCount = Object.keys(mRules).length;
+
+          let perMineHtml = '';
+          for (let m = 1; m <= 20; m++) {
+            const maxSafe = 25 - m;
+            const currentVal = mRules[String(m)] !== undefined ? Number(mRules[String(m)]) : undefined;
+            perMineHtml += `
+              <div class="mine-item">
+                <label>💣 ${m} Bomb${m > 1 ? 's' : ''} (Max ${maxSafe} Gems)</label>
+                <select id="mr-${u.username}-${m}">
+                  ${buildClickOptions(currentVal, true, maxSafe)}
+                </select>
+              </div>
+            `;
+          }
+
+          const card = document.createElement('div');
+          card.className = 'user-card';
+          card.innerHTML = `
+            <div class="user-top">
+              <div>
+                <strong style="font-size:17px;">👤 ${u.username}</strong>
+                <span class="badge ${isPlaying ? 'playing' : 'idle'}">
+                  ${isPlaying ? `ကစားနေဆဲ (Bet: ${fmt(u.activeGame.bet)} MMK | Mines: ${u.activeGame.mines} | ဖွင့်ပြီး: ${u.activeGame.opened.length})` : 'Idle'}
+                </span>
+              </div>
+              <div class="row">
+                <div style="font-size:18px;font-weight:800;color:#3fb950;">
+                  ${fmt(u.balance)} MMK
+                </div>
+                <button class="red" style="padding:5px 10px;font-size:12px;" onclick="deleteUser('${u.username}')">ဖျက်မည်</button>
+              </div>
+            </div>
+
+            <div class="section-label">💰 ငွေအတိုး / အလျှော့ (MMK)</div>
+            <div class="row" style="margin-bottom:14px;">
+              <input type="number" id="amt-${u.username}" placeholder="ပမာဏ (MMK)" value="10000" style="width:140px;" />
+              <button onclick="updateBalance('${u.username}', 'add')">+ ငွေထည့်</button>
+              <button class="red" onclick="updateBalance('${u.username}', 'sub')">- ငွေနုတ်</button>
+              <button class="gray" onclick="updateBalance('${u.username}', 'set')">အတိအကျသတ်မှတ်</button>
+            </div>
+
+            <div class="section-label">
+              🎯 အဓိက Default Rule (0 မှ 20 လုံး) —
+              <span class="rig-badge ${u.safeClicks < 0 ? 'fair' : ''}">${describeRig(u.safeClicks)}</span>
+            </div>
+            <div class="row">
+              <select id="rig-${u.username}">
+                ${buildClickOptions(u.safeClicks, false, 20)}
+              </select>
+              <button class="blue" onclick="saveRig('${u.username}')">Save Default Rule</button>
+            </div>
+
+            <details>
+              <summary>💣 Bomb 1 မှ 20 အထိ တစ်ခုချင်းစီ Rule သတ်မှတ်ရန် (${activeCustomCount} ခု သတ်မှတ်ထား)</summary>
+              <div class="mine-grid">${perMineHtml}</div>
+              <div class="row">
+                <button class="gold" onclick="saveMineRules('${u.username}')">💾 Bomb 1–20 Rules သိမ်းမည်</button>
+                <button class="gray" onclick="clearMineRules('${u.username}')">Reset (Default ပြန်သုံး)</button>
+              </div>
+            </details>
+          `;
+          list.appendChild(card);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function createUser() {
+      const username = document.getElementById('newUsername').value.trim();
+      const balance = Number(document.getElementById('newBalance').value);
+      try {
+        await api('/create-user', 'POST', { username, balance });
+        document.getElementById('newUsername').value = '';
+        loadUsers();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function updateBalance(username, mode) {
+      const amount = Number(document.getElementById('amt-' + username).value);
+      try {
+        await api('/balance', 'POST', { username, amount, mode });
+        loadUsers();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function saveRig(username) {
+      const safeClicks = Number(document.getElementById('rig-' + username).value);
+      try {
+        await api('/rig', 'POST', { username, safeClicks });
+        loadUsers();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function saveMineRules(username) {
+      const mineRules = {};
+      for (let m = 1; m <= 20; m++) {
+        const val = document.getElementById(`mr-${username}-${m}`).value;
+        if (val !== '') mineRules[String(m)] = Number(val);
+      }
+      try {
+        await api('/mine-rules', 'POST', { username, mineRules });
+        alert('Bomb 1–20 Rules များ Turso ထဲ သိမ်းဆည်းပြီးပါပြီ!');
+        loadUsers();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function clearMineRules(username) {
+      try {
+        await api('/mine-rules', 'POST', { username, mineRules: {} });
+        loadUsers();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function deleteUser(username) {
+      if (!confirm(`"${username}" ကို ဖျက်မှာ သေချာပါသလား?`)) return;
+      try {
+        await api('/delete-user', 'POST', { username });
+        loadUsers();
+      } catch (e) { alert(e.message); }
+    }
+
+    if (adminPassword) {
+      document.getElementById('adminPass').value = adminPassword;
+      loginAdmin();
+    }
+  </script>
+</body>
+</html>
